@@ -1,0 +1,74 @@
+/* ==========================================================================
+   ADFT Ingegneria — Layout
+   Container (max 1322 px) e griglie a 2 / 3 colonne.
+   ========================================================================== */
+
+.container {
+  width: min(var(--container), calc(100% - 64px));
+  margin-inline: auto;
+}
+
+/* ==========================================================================
+   Architettura Sezioni Full-Bleed
+   Ogni section occupa il 100% della larghezza per gestire il colore di sfondo
+   in modo autonomo, mentre .container centra il contenuto all'interno.
+   ========================================================================== */
+.section {
+  position: relative;
+  width: 100%;
+  padding-block: var(--section-padding-y, var(--space-xl));
+  background-color: var(--section-bg, transparent);
+  color: var(--section-text, inherit);
+}
+
+/* Modificatori tematici di sfondo riutilizzabili */
+.section--white {
+  --section-bg: var(--bg-white);
+  --section-text: var(--text-dark);
+  background-color: var(--section-bg);
+  color: var(--section-text);
+}
+
+.section--soft {
+  --section-bg: var(--bg-soft);
+  --section-text: var(--text-dark);
+  background-color: var(--section-bg);
+  color: var(--section-text);
+}
+
+.section--dark {
+  --section-bg: var(--bg-dark);
+  --section-text: var(--text-light);
+  background-color: var(--section-bg);
+  color: var(--section-text);
+}
+
+.section--brand-dark {
+  --section-bg: var(--bg-brand-dark);
+  --section-text: var(--text-light);
+  background-color: var(--section-bg);
+  color: var(--section-text);
+}
+
+.section--brand {
+  --section-bg: var(--bg-brand);
+  --section-text: var(--text-light);
+  background-color: var(--section-bg);
+  color: var(--section-text);
+}
+
+.section--brand-gradient {
+  --section-bg: linear-gradient(180deg, #3E0B15 23.0%, rgba(164, 29, 56, 0.50) 135.8%), #3E0B15;
+  --section-text: var(--text-light);
+  background: var(--section-bg);
+  color: var(--section-text);
+}
+
+.grid-2,
+.grid-3 {
+  display: grid;
+  gap: var(--gap);
+}
+
+.grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }

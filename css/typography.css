@@ -1,0 +1,54 @@
+/* ==========================================================================
+   ADFT Ingegneria — Tipografia
+   Classi tipografiche condivise tra tutte le pagine.
+   Space Grotesk (titoli), Archivo (body), Inter (utility), Plus Jakarta Sans (button).
+   ========================================================================== */
+
+.display {
+  max-width: 1210px;
+  font: 500 50px/1.3 "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+
+.label {
+  display: block;
+  margin-bottom: 23.5px;
+  color: var(--brand);
+  font: 500 21px/1.4 "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+
+.title,
+.h1 {
+  max-width: 684.54px;
+  margin-bottom: 33.6px;
+  font: 500 50px/1.2 "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+
+.h2 {
+  font: 500 30px/1.2 "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+
+.lead {
+  max-width: 763.4px;
+  font: 300 24px/1.3 "Archivo", sans-serif;
+  letter-spacing: 0;
+}
+
+.body-copy {
+  max-width: 539.4px;
+  font: 300 20px/1.2 "Archivo", sans-serif;
+  letter-spacing: 0;
+}
+
+.body-dark {
+  max-width: 592.1px;
+  font: 300 18px/1.3 "Archivo", sans-serif;
+  letter-spacing: 0;
+}

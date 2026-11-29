@@ -1,0 +1,84 @@
+/* ==========================================================================
+   ADFT Ingegneria — Design Tokens
+   Variabili CSS centralizzate per l'intero progetto.
+   ========================================================================== */
+
+:root {
+  /* ── Palette (Handoff Sez. 03) ──────────────────────────────────────────── */
+  --brand:            #8B182F;
+  --brand-dark:       #681223;
+  --gradient-start:   #3E0B15;
+  --gradient-overlay: rgba(164, 29, 56, 0.50);
+  --hero-pink:        #DEC5C5;
+  --soft:             #F3F0F1;
+  --active:           #FFF4F4;
+  --mid:              #ADADAD;
+  --neutral-dark:     #797979;
+  --placeholder:      #D4D4D4;
+  --line:             #DEDEDE;
+
+  /* ── Alias CSS Tokens da Specifica Handoff (Sez. 03) ────────────────────── */
+  --color-bg:           #E3E3E3;
+  --color-surface:      #FFFFFF;
+  --color-surface-soft: #F3F0F1;
+  --color-surface-pink: #FFF4F4;
+  --color-brand:        #8B182F;
+  --color-brand-dark:   #681223;
+  --color-hero-soft:    #DEC5C5;
+  --color-text:         #000000;
+  --color-neutral:      #ADADAD;
+  --color-neutral-dark: #797979;
+
+  /* ── Token semantici per sfondi e contrasto sezioni ──────────────────────── */
+  --bg-white:      #FFFFFF;
+  --bg-soft:       var(--soft);
+  --bg-dark:       #1F070C;
+  --bg-brand:      var(--brand);
+  --bg-brand-dark: var(--brand-dark);
+
+  --text-dark:        #000000;
+  --text-light:       #FFFFFF;
+  --text-muted:       #636772;
+  --text-light-muted: rgba(255, 255, 255, 0.75);
+
+  /* ── Layout (Handoff Sez. 02 & Sez. 06) ─────────────────────────────────── */
+  --container:      1322px;
+  --container-max:  1322px;
+  --desktop-side:   59px;
+  --page-width:     1440px;
+  --page-pad:       32px;
+  --full-bleed:     100vw;
+  --gap:            22px;
+  --grid-gap:       22px;
+  --header-height:  59.16px;
+  --header-top:     54px;
+
+  /* ── Border-radius armonico ─────────────────────────────────────────────
+   *  Formula:  Raggio Esterno = Raggio Interno + Padding
+   *            Raggio Interno = Raggio Esterno − Padding
+   *
+   *  I raggi interni vengono calcolati sottraendo il padding
+   *  del contenitore dal raggio esterno per evitare sovrapposizioni
+   *  o vuoti antiestetici tra cornici annidate.
+   * ────────────────────────────────────────────────────────────────────── */
+  --radius-collage: 30px;   /* Projects collage (Sez. 07) */
+  --radius-about:   23.89px;/* About background shape (Sez. 07) */
+  --radius:         20px;   /* People cards / visual cards */
+  --nav-radius:     13px;
+  --radius-process: 10px;   /* Service / process card (Sez. 05) */
+  --radius-nl:      8px;    /* Newsletter input (Sez. 11) */
+  --radius-sm:      4px;    /* Bottoni standard e micro button (Sez. 05) */
+
+  /* ── Spaziatura ─────────────────────────────────────────────────────────
+   *  Le sezioni seguono un ritmo coerente, mai margini arbitrari.
+   * ────────────────────────────────────────────────────────────────────── */
+  --space-xs:  12px;
+  --space-sm:  24px;
+  --space-md:  clamp(32px, 4vw, 56px);
+  --space-lg:  clamp(56px, 7vw, 96px);
+  --space-xl:  clamp(88px, 10vw, 144px);
+  --space-2xl: clamp(112px, 13vw, 180px);
+
+  /* ── Motion (Handoff Sez. 13: 200–250 ms ease-out) ──────────────────────── */
+  --ease: 230ms ease-out;
+}

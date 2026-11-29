@@ -1,0 +1,106 @@
+/* Header e Navigazione */
+
+.header {
+  --header-radius: var(--nav-radius, 13px);
+  --header-pad-y: 9px;
+  --header-pad-r: 12.53px;
+  --header-pad-l: 28px;
+  position: relative;
+  z-index: 30;
+  width: min(var(--container), calc(100% - 64px));
+  height: var(--header-height);
+  margin: var(--header-top) auto 0;
+  border-radius: var(--header-radius);
+  background: #fff;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, .06);
+}
+
+.header--home {
+  position: absolute;
+  top: var(--header-top);
+  left: 50%;
+  margin: 0;
+  transform: translateX(-50%);
+}
+
+.header-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 0 var(--header-pad-r) 0 var(--header-pad-l);
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 258px;
+  white-space: nowrap;
+}
+
+.header-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font: 400 14px/20px "Inter", sans-serif;
+  letter-spacing: 0;
+  transition: color var(--ease);
+}
+
+.header-nav a:hover { color: var(--brand); }
+
+/* Su desktop "Contattaci" è presente come bottone in .header-actions;
+   il link in .header-nav è riservato al menu drawer mobile */
+.header-nav a[href*="contatti"] {
+  display: none;
+}
+
+.logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+  text-decoration: none;
+  transition: opacity var(--ease);
+}
+
+.logo:hover {
+  opacity: 0.82;
+}
+
+.logo__img {
+  display: block;
+  width: 95.23px;
+  height: 22.15px;
+  object-fit: contain;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-left: auto;
+}
+
+.header-actions .button--small {
+  border-radius: max(0px, calc(var(--header-radius) - var(--header-pad-y)));
+}
+
+.social-pending {
+  display: grid;
+  place-items: center;
+  width: 33.86px;
+  height: 33.86px;
+  border-radius: max(0px, calc(var(--header-radius) - var(--header-pad-y)));
+  background: #D9D9D9;
+  color: var(--neutral-dark);
+  font: 600 14px "Inter", sans-serif;
+}
+
+.menu-trigger { display: none; }

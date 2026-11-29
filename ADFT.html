@@ -1,0 +1,2324 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#8B182F">
+  <meta
+    name="description"
+    content="ADFT Ingegneria integra competenze strutturali, impiantistiche e di sicurezza in un unico processo progettuale.">
+  <title>ADFT Ingegneria</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400&family=Inter:wght@400;600&family=Plus+Jakarta+Sans:wght@700&family=Space+Grotesk:wght@500&display=swap"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      --brand: #8B182F;
+      --brand-dark: #681223;
+      --hero-pink: #DEC5C5;
+      --soft: #F3F0F1;
+      --active: #FFF4F4;
+      --mid: #ADADAD;
+      --neutral-dark: #797979;
+      --line: #DEDEDE;
+
+      --container: 1322px;
+      --gap: 22px;
+      --radius: 20px;
+      --nav-radius: 13px;
+      --header-height: 86px;
+      --header-top: 54px;
+
+      /*
+       * Sistema di spaziatura condiviso.
+       * Le sezioni possono avere un ritmo diverso, ma non
+       * margini arbitrari e scollegati tra loro.
+       */
+      --space-xs: 12px;
+      --space-sm: 24px;
+      --space-md: clamp(32px, 4vw, 56px);
+      --space-lg: clamp(56px, 7vw, 96px);
+      --space-xl: clamp(88px, 10vw, 144px);
+      --space-2xl: clamp(112px, 13vw, 180px);
+
+      --ease: 230ms ease-out;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: #000;
+      background: var(--soft);
+      font-family: "Archivo", sans-serif;
+      font-weight: 300;
+    }
+
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    [hidden] { display: none !important; }
+
+    :focus-visible {
+      outline: 3px solid var(--brand);
+      outline-offset: 4px;
+    }
+
+    ::selection { color: #fff; background: var(--brand); }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    .container {
+      width: min(var(--container), calc(100% - 64px));
+      margin-inline: auto;
+    }
+
+    .grid-2, .grid-3 {
+      display: grid;
+      gap: var(--gap);
+    }
+
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .label {
+      display: block;
+      margin-bottom: var(--space-sm);
+      color: var(--brand);
+      font: 500 21px/1.4 "Space Grotesk", sans-serif;
+      text-transform: uppercase;
+    }
+
+    .title {
+      max-width: 765px;
+      margin-bottom: var(--space-md);
+      font: 500 50px/1.2 "Space Grotesk", sans-serif;
+      text-transform: uppercase;
+    }
+
+    .lead {
+      max-width: 763px;
+      font: 300 24px/1.3 "Archivo", sans-serif;
+    }
+
+    .body-copy {
+      max-width: 540px;
+      font: 300 20px/1.35 "Archivo", sans-serif;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 48px;
+      padding: 12px 17px;
+      border: 1px solid var(--brand);
+      border-radius: 4px;
+      background: var(--brand);
+      color: #fff;
+      font: 700 14px/1.4 "Plus Jakarta Sans", sans-serif;
+      text-transform: uppercase;
+      transition: background var(--ease), box-shadow var(--ease);
+    }
+
+    .button:hover {
+      background: var(--brand-dark);
+      box-shadow: 0 5px 15px rgba(62, 11, 21, .18);
+    }
+
+    .button--small { min-height: 36px; padding: 7px 12px; }
+
+    .arrow-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 44px;
+      color: var(--brand);
+      font: 600 14px/1.2 "Inter", sans-serif;
+      text-transform: uppercase;
+    }
+
+    .arrow-link svg { transition: transform var(--ease); }
+    .arrow-link:hover svg { transform: translateX(4px); }
+
+    /* NAVBAR */
+
+    .header {
+      position: relative;
+      z-index: 30;
+      width: min(var(--container), calc(100% - 64px));
+      height: var(--header-height);
+      margin: var(--header-top) auto 0;
+      border-radius: var(--nav-radius);
+      background: #fff;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, .06);
+    }
+
+    .header--home {
+      position: absolute;
+      top: var(--header-top);
+      left: 50%;
+      margin: 0;
+      transform: translateX(-50%);
+    }
+
+    .header-inner {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+      height: 100%;
+      padding-inline: 28px;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      white-space: nowrap;
+    }
+
+    .header-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font: 400 18px/1.2 "Inter", sans-serif;
+      transition: color var(--ease);
+    }
+
+    .header-nav a:hover { color: var(--brand); }
+
+    .logo {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 0;
+      text-decoration: none;
+      transition: opacity var(--ease);
+    }
+
+    .logo:hover {
+      opacity: 0.82;
+    }
+
+    .logo__img {
+      display: block;
+      height: 28px;
+      width: auto;
+      max-width: 140px;
+      object-fit: contain;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-left: auto;
+    }
+
+    .social-pending {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      color: var(--neutral-dark);
+      font: 600 14px "Inter", sans-serif;
+    }
+
+    .menu-trigger { display: none; }
+
+    /* HERO E MANIFESTO */
+
+    .home-hero { background: var(--soft); }
+
+    .hero-visual {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      overflow: hidden;
+      background: var(--hero-pink);
+    }
+
+    .hero-visual > img {
+      position: absolute;
+      inset: 0;
+      opacity: .62;
+      filter: grayscale(30%);
+      mix-blend-mode: multiply;
+      object-position: center;
+    }
+
+    /*
+     * La foto sfuma verso il colore della sezione seguente.
+     * Pannelli e navbar restano sopra il gradiente.
+     */
+    .hero-visual::after {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(222, 197, 197, .28) 0%,
+        rgba(222, 197, 197, .05) 45%,
+        rgba(243, 240, 241, .15) 65%,
+        rgba(243, 240, 241, .72) 85%,
+        var(--soft) 100%
+      );
+      pointer-events: none;
+    }
+
+    .hero-panels {
+      position: absolute;
+      z-index: 2;
+      right: 0;
+      bottom: clamp(20px, 5vh, 60px);
+      left: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 8fr) minmax(0, 3fr);
+      height: clamp(220px, 19vw, 275px);
+    }
+
+    .hero-panel-main,
+    .hero-panel-side {
+      position: relative;
+      min-width: 0;
+    }
+
+    .hero-panel-main {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding: 22px 25px 24px;
+    }
+
+    .hero-panel-shape {
+      position: absolute;
+      z-index: 0;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .hero-panel-main h1,
+    .hero-panel-main .button {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-panel-main h1 {
+      max-width: 80%;
+      margin: 0;
+      color: #111;
+      font: 500 50px/1.2 "Space Grotesk", sans-serif;
+      text-transform: uppercase;
+    }
+
+    .hero-panel-main .button { flex-shrink: 0; }
+
+    /*
+     * Il manifesto fa da pausa visiva tra la foto e i progetti.
+     * Usa l'intera larghezza del container, ma padding coerente
+     * sopra e sotto invece di un grande vuoto arbitrario.
+     */
+    .hero-intro {
+      padding-block: var(--space-xl) var(--space-2xl);
+    }
+
+    .hero-intro__statement {
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      color: #111;
+      font: 500 50px/1.2 "Space Grotesk", sans-serif;
+      text-transform: uppercase;
+    }
+
+    /* PROGETTI: INTRO E CAROSELLO */
+
+    .projects-preview {
+      padding-bottom: var(--space-xl);
+      overflow: visible;
+    }
+
+    .projects-preview .intro-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: var(--space-md);
+    }
+
+    .projects-preview .intro-row .title { margin-bottom: 0; }
+    .projects-preview .intro-row p { max-width: 485px; margin: 0; }
+
+    .scroll-deck {
+      position: relative;
+      height: 300vh;
+      height: 300svh;
+      margin-top: var(--space-lg);
+    }
+
+    .scroll-deck__sticky {
+      position: sticky;
+      top: 10vh;
+      top: 10svh;
+      height: 80vh;
+      height: 80svh;
+    }
+
+    .scroll-deck__stage {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--gap);
+      width: min(var(--container), calc(100% - 64px));
+      height: 100%;
+      margin-inline: auto;
+      isolation: isolate;
+    }
+
+    .scroll-deck__copy {
+      position: relative;
+      grid-column: 1 / span 2;
+      min-width: 0;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .scroll-deck__copy-item {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 100%;
+      opacity: 0;
+      transform: translateY(calc(-50% + 70px));
+      pointer-events: none;
+    }
+
+    .scroll-deck__copy-item[data-copy="0"] {
+      opacity: 1;
+      transform: translateY(-50%);
+    }
+
+    .scroll-deck__copy-index {
+      display: block;
+      margin-bottom: 22px;
+      color: var(--brand);
+      font: 500 16px/1.2 "Space Grotesk", sans-serif;
+    }
+
+    .scroll-deck__copy-item h3 {
+      margin-bottom: 18px;
+      color: var(--brand-dark);
+      font: 500 clamp(20px, 2vw, 30px)/1.13 "Space Grotesk", sans-serif;
+      text-transform: uppercase;
+      overflow-wrap: anywhere;
+    }
+
+    .scroll-deck__copy-item p {
+      margin: 0;
+      font: 300 17px/1.42 "Archivo", sans-serif;
+      overflow-wrap: anywhere;
+    }
+
+    .scroll-deck__visual {
+      position: relative;
+      grid-column: 3 / span 10;
+      min-width: 0;
+      height: 100%;
+    }
+
+    .scroll-deck__card {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(100%, 941.64px);
+      aspect-ratio: 941.64 / 662.42;
+      margin: 0;
+      overflow: hidden;
+      border-radius: var(--radius);
+      background: var(--neutral-dark);
+      box-shadow: 0 20px 45px rgba(35, 12, 19, .18);
+      opacity: 1;
+      transform-origin: center;
+      backface-visibility: hidden;
+      pointer-events: none;
+    }
+
+    .scroll-deck__card[data-interactive="true"] { pointer-events: auto; }
+    .scroll-deck__card img { pointer-events: none; }
+
+    .scroll-deck__card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(62, 11, 21, .25),
+        transparent 48%
+      );
+      pointer-events: none;
+    }
+
+    .scroll-deck__card[data-card="0"] {
+      z-index: 3;
+      transform: translate(-50%, -50%);
+    }
+
+    .scroll-deck__card[data-card="1"] {
+      z-index: 2;
+      transform: translate(calc(-50% + 38px), calc(-50% + 107px)) scale(.909);
+    }
+
+    .scroll-deck__card[data-card="2"] {
+      z-index: 1;
+      transform: translate(calc(-50% + 76px), calc(-50% + 214px)) scale(.818);
+    }
+
+    .scroll-deck__project-button {
+      position: absolute;
+      z-index: 2;
+      left: 30px;
+      bottom: 30px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      width: 360px;
+      height: 124px;
+      padding: 12px;
+      border: 0;
+      background: transparent;
+      color: #000;
+      text-align: left;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity var(--ease), transform var(--ease);
+    }
+
+    .scroll-deck__card[data-interactive="true"]:hover
+    .scroll-deck__project-button,
+    .scroll-deck__card[data-interactive="true"]:focus-within
+    .scroll-deck__project-button {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .scroll-deck__button-shape {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 7px 14px rgba(0, 0, 0, .16));
+      transition: filter var(--ease);
+    }
+
+    .scroll-deck__project-button:hover .scroll-deck__button-shape {
+      filter: drop-shadow(0 11px 18px rgba(0, 0, 0, .25));
+    }
+
+    .scroll-deck__arrow-box {
+      display: grid;
+      flex: 0 0 100px;
+      place-items: center;
+      width: 100px;
+      height: 100px;
+      border-radius: var(--radius);
+      background: var(--brand);
+      color: #fff;
+    }
+
+    .scroll-deck__arrow-box svg {
+      width: 38px;
+      height: 38px;
+      transition: transform var(--ease);
+    }
+
+    .scroll-deck__project-button:hover .scroll-deck__arrow-box svg {
+      transform: translate(3px, -3px);
+    }
+
+    .scroll-deck__project-name {
+      display: block;
+      min-width: 0;
+      padding-left: 2px;
+      font: 500 27px/1.14 "Space Grotesk", sans-serif;
+      text-transform: uppercase;
+    }
+
+    .scroll-deck__project-name span { display: block; }
+
+    .scroll-deck__caption {
+      position: absolute;
+      z-index: 10;
+      right: 4%;
+      bottom: 0;
+      left: 4%;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      color: var(--brand-dark);
+      font: 500 14px/1.3 "Space Grotesk", sans-serif;
+      text-transform: uppercase;
+      pointer-events: none;
+    }
+
+    /*
+     * La CTA è vicina alla conclusione dello sticky.
+     * È questo blocco, non un lungo spazio vuoto, a chiudere
+     * la sezione Progetti prima dell'ingresso di Servizi.
+     */
+    .scroll-deck__after {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+    }
+
+    .scroll-deck__after p {
+      max-width: 410px;
+      margin: 0;
+      color: #555;
+      font: 300 16px/1.4 "Archivo", sans-serif;
+    }
+
+    /* SERVIZI */
+
+    .services-preview {
+      padding-block: var(--space-xl) var(--space-2xl);
+      color: #fff;
+      background: linear-gradient(
+        155deg,
+        #3E0B15 23%,
+        rgba(164, 29, 56, .94) 135.8%
+      );
+    }
+
+    .services-preview .label,
+    .services-preview .arrow-link { color: #fff; }
+
+    .services-preview .title {
+      max-width: 685px;
+      margin-bottom: var(--space-sm);
+    }
+
+    .services-preview .description {
+      max-width: 592px;
+      margin-bottom: var(--space-lg);
+      font: 300 18px/1.3 "Archivo", sans-serif;
+    }
+
+    .service-grid { align-items: stretch; }
+
+    .service-tile {
+      display: flex;
+      flex-direction: column;
+      min-height: 335px;
+      padding: 34px 30px 30px;
+      border: 1px solid rgba(255, 255, 255, .28);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, .085);
+      transition: transform var(--ease), background var(--ease);
+    }
+
+    .service-tile:hover {
+      background: rgba(255, 255, 255, .16);
+      transform: translateY(-2px);
+    }
+
+    .service-tile__number { font: 500 21px "Space Grotesk", sans-serif; }
+
+    .service-tile h3 {
+      margin: 32px 0 18px;
+      font: 500 30px/1.2 "Space Grotesk", sans-serif;
+      text-transform: uppercase;
+    }
+
+    .service-tile p {
+      margin-bottom: 25px;
+      font: 300 18px/1.3 "Archivo", sans-serif;
+    }
+
+    .service-tile .arrow-link { margin-top: auto; }
+
+    /* CHI SIAMO E PERSONE */
+
+    .about-section {
+      padding-block: var(--space-2xl) var(--space-xl);
+      border-radius: var(--radius) var(--radius) 0 0;
+      background: #fff;
+    }
+
+    .about-section .title { margin-bottom: var(--space-md); }
+    .about-section .lead { margin-bottom: var(--space-sm); }
+    .about-section .body-copy { margin-bottom: 0; }
+
+    .people-grid { margin-top: var(--space-lg); }
+
+    .person-card {
+      min-width: 0;
+      overflow: hidden;
+      border-radius: var(--radius);
+      background: var(--soft);
+    }
+
+    .person-card__image {
+      position: relative;
+      height: 430px;
+      overflow: hidden;
+      background: #dedede;
+    }
+
+    .person-card__image img {
+      filter: grayscale(100%);
+      transition: filter var(--ease), transform var(--ease);
+    }
+
+    .person-card:hover .person-card__image img {
+      filter: grayscale(35%);
+      transform: scale(1.04);
+    }
+
+    .person-card__image::after {
+      content: "RITRATTO PLACEHOLDER";
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      padding: 8px 10px;
+      color: #fff;
+      background: rgba(0, 0, 0, .7);
+      font: 600 10px "Inter", sans-serif;
+    }
+
+    .person-card__body { padding: 25px 28px 35px; }
+
+    .person-card h3 {
+      margin-bottom: 9px;
+      color: var(--brand-dark);
+      font: 500 30px/1.1 "Space Grotesk", sans-serif;
+      text-transform: uppercase;
+    }
+
+    .person-card p {
+      margin-bottom: 0;
+      font: 300 18px/1.35 "Archivo", sans-serif;
+    }
+
+    /* METODO */
+
+    .method-section {
+      padding-block: var(--space-xl) var(--space-2xl);
+      background: #fff;
+    }
+
+    /*
+     * Una linea di separazione sottile scandisce il passaggio
+     * da "chi siamo" a "come lavoriamo", senza cambiare colore
+     * di sfondo o creare un distacco eccessivo.
+     */
+    .method-section > .container {
+      padding-top: var(--space-xl);
+      border-top: 1px solid var(--line);
+    }
+
+    .method-section .body-copy { margin-bottom: var(--space-sm); }
+
+    .process-list {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      padding-top: 75px;
+    }
+
+    .process-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+      min-height: 138px;
+      overflow: hidden;
+      padding: 20px 30px 20px 43px;
+      border: 0;
+      border-radius: var(--radius);
+      background: #fff;
+      color: #000;
+      text-align: left;
+      box-shadow: 0 0 0 1px #e9e9e9 inset;
+      transition:
+        transform var(--ease),
+        box-shadow var(--ease),
+        background var(--ease);
+    }
+
+    .process-card:hover { transform: translateY(-2px); }
+
+    .process-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 13px;
+      background: var(--mid);
+    }
+
+    .process-card[aria-pressed="true"] {
+      background: var(--active);
+      box-shadow: 10px 10px 10px rgba(0, 0, 0, .09);
+    }
+
+    .process-card[aria-pressed="true"]::before { background: var(--brand); }
+
+    .process-card__number {
+      flex: 0 0 58px;
+      color: var(--brand);
+      font: 500 22px "Space Grotesk", sans-serif;
+    }
+
+    .process-card__text strong {
+      display: block;
+      margin-bottom: 7px;
+      font: 500 30px/1.2 "Space Grotesk", sans-serif;
+      text-transform: uppercase;
+    }
+
+    .process-card__text span { font: 300 20px/1.2 "Archivo", sans-serif; }
+
+    /* PAGINE INTERNE */
+
+    .page-main { padding-top: var(--space-xl); }
+    .page-surface { background: #fff; }
+    .page-intro { padding-bottom: var(--space-lg); }
+
+    .page-intro h1 {
+      max-width: 1050px;
+      margin-bottom: var(--space-md);
+      color: var(--brand-dark);
+      font: 500 50px/1.2 "Space Grotesk", sans-serif;
+      text-transform: uppercase;
+    }
+
+    .page-intro .body-copy:last-child { margin-bottom: 0; }
+
+    .service-page-grid,
+    .projects-page-grid {
+      padding-bottom: var(--space-2xl);
+    }
+
+    .service-page-card {
+      min-height: 250px;
+      padding: 35px;
+      border-left: 13px solid var(--brand);
+      border-radius: var(--radius);
+      background: var(--active);
+    }
+
+    .service-page-card h3 {
+      margin: 15px 0;
+      color: var(--brand-dark);
+      font: 500 30px/1.2 "Space Grotesk", sans-serif;
+      text-transform: uppercase;
+    }
+
+    .service-page-card p { font: 300 20px/1.3 "Archivo", sans-serif; }
+
+    .photo-card {
+      min-width: 0;
+      overflow: hidden;
+      border-radius: var(--radius);
+      background: #fff;
+    }
+
+    .photo-card__image {
+      position: relative;
+      display: block;
+      aspect-ratio: 426 / 229;
+      overflow: hidden;
+      background: var(--neutral-dark);
+    }
+
+    .photo-card__image img { transition: transform 450ms ease-out; }
+
+    .photo-card__image::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(139, 24, 47, 0);
+      transition: background var(--ease);
+    }
+
+    .photo-card:hover .photo-card__image img { transform: scale(1.05); }
+    .photo-card:hover .photo-card__image::after {
+      background: rgba(139, 24, 47, .25);
+    }
+
+    .photo-card__body { padding: 39px 36px 48px; }
+
+    .photo-card h3 {
+      margin-bottom: 25px;
+      font: 500 30px/1.2 "Space Grotesk", sans-serif;
+      text-transform: uppercase;
+    }
+
+    .photo-card p {
+      min-height: 72px;
+      margin-bottom: 25px;
+      font: 300 20px/1.2 "Archivo", sans-serif;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: var(--space-md);
+    }
+
+    .filter {
+      min-height: 44px;
+      padding: 9px 16px;
+      border: 1px solid var(--brand);
+      border-radius: 4px;
+      color: var(--brand);
+      background: transparent;
+      font: 600 13px "Inter", sans-serif;
+    }
+
+    .filter[aria-pressed="true"] { color: #fff; background: var(--brand); }
+
+    .detail-hero {
+      aspect-ratio: 1322 / 650;
+      overflow: hidden;
+      border-radius: var(--radius);
+      background: var(--neutral-dark);
+    }
+
+    .detail-data {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0 22px;
+      margin: var(--space-lg) 0 var(--space-xl);
+    }
+
+    .detail-data div {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .detail-data dt {
+      font: 600 14px "Inter", sans-serif;
+      text-transform: uppercase;
+    }
+
+    .detail-data dd { margin: 0; color: var(--neutral-dark); }
+    .back-link { margin-bottom: var(--space-md); }
+
+    /* FOOTER */
+
+    .footer {
+      padding: var(--space-lg) 0 var(--space-md);
+      color: #000;
+      background: #fff;
+      font-family: "Inter", sans-serif;
+      font-weight: 400;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1fr 1fr 421px;
+      gap: 35px;
+      padding-bottom: var(--space-lg);
+    }
+
+    .footer-logo {
+      display: inline-block;
+      margin-bottom: 30px;
+      color: var(--brand-dark);
+      font: 500 27px/1 "Space Grotesk", sans-serif;
+      letter-spacing: -.07em;
+    }
+
+    .footer-description {
+      max-width: 303px;
+      font: 400 16px/24px "Inter", sans-serif;
+    }
+
+    .footer h2 {
+      margin-bottom: 22px;
+      font: 600 18px/24px "Inter", sans-serif;
+    }
+
+    .footer-links {
+      display: grid;
+      grid-template-columns: repeat(2, max-content);
+      gap: 18px 30px;
+    }
+
+    .footer-links a { font-size: 16px; }
+    .footer-links a:hover { color: var(--brand); }
+
+    .newsletter {
+      display: flex;
+      align-items: center;
+      width: 421px;
+      max-width: 100%;
+      height: 49px;
+      padding: 7px 8px 7px 18px;
+      border: 1px solid rgba(0, 0, 0, .2);
+      border-radius: 8px;
+      background: var(--active);
+      box-shadow: 0 1px 2px rgba(25, 33, 61, .08);
+    }
+
+    .newsletter input {
+      min-width: 0;
+      flex: 1;
+      border: 0;
+      outline: none;
+      background: transparent;
+      font: 400 14px "Inter", sans-serif;
+    }
+
+    .newsletter button {
+      padding: 9px 12px;
+      border: 0;
+      border-radius: 4px;
+      color: #fff;
+      background: var(--brand);
+      font: 600 12px/18px "Inter", sans-serif;
+    }
+
+    .newsletter button:disabled { opacity: .55; cursor: not-allowed; }
+
+    .footer-note {
+      margin-top: 12px;
+      color: #555;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding-top: var(--space-sm);
+      border-top: 1px solid #E1E4ED;
+      color: #555;
+      font-size: 14px;
+    }
+
+    /* LAPTOP / TABLET */
+
+    @media (max-width: 1199px) {
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .header-nav { gap: 18px; }
+      .header-nav a { font-size: 16px; }
+      .hero-panels { height: 230px; }
+      .hero-panel-main h1 { font-size: clamp(29px, 3.9vw, 46px); }
+      .hero-intro__statement { font-size: clamp(38px, 4.2vw, 50px); }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .footer-newsletter { grid-column: 1 / -1; }
+      .process-card__text strong { font-size: 25px; }
+
+      .scroll-deck__project-button {
+        width: min(360px, calc(100% - 60px));
+        height: 124px;
+      }
+
+      .scroll-deck__copy-item h3 { font-size: 21px; }
+      .scroll-deck__copy-item p { font-size: 15px; }
+    }
+
+    @media (max-width: 1050px) {
+      :root { --header-height: 72px; }
+
+      .header-nav {
+        display: none;
+        position: absolute;
+        z-index: 40;
+        top: calc(var(--header-height) + 8px);
+        left: 0;
+        width: 100%;
+        padding: 18px 28px 28px;
+        border-radius: var(--nav-radius);
+        background: #fff;
+        box-shadow: 0 15px 30px rgba(0, 0, 0, .12);
+      }
+
+      .header-nav.open {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+      }
+
+      .header-nav a { min-height: 48px; font-size: 18px; }
+
+      .header-actions .social-pending,
+      .header-actions .button { display: none; }
+
+      .menu-trigger {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        border: 0;
+        background: transparent;
+        color: var(--brand);
+        font-size: 27px;
+      }
+
+      .logo__img {
+        height: 24px;
+        max-width: 110px;
+      }
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 767px) {
+      .container { width: calc(100% - 40px); }
+
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .label { margin-bottom: 18px; font-size: 17px; }
+
+      .title, .page-intro h1 {
+        font-size: clamp(36px, 9vw, 42px);
+        line-height: 1.18;
+      }
+
+      .lead { font-size: 20px; }
+      .body-copy { font-size: 18px; }
+
+      .header { width: calc(100% - 40px); }
+      .header-inner { padding-inline: 16px; }
+      .header-nav { padding-inline: 20px; }
+
+      .hero-visual {
+        min-height: 100vh;
+        min-height: 100svh;
+      }
+
+      .hero-panels {
+        bottom: clamp(14px, 3svh, 28px);
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+
+      .hero-panel-main {
+        min-height: 260px;
+        padding: 22px 18px 20px;
+      }
+
+      .hero-panel-main h1 {
+        max-width: 90%;
+        font-size: clamp(24px, 7.2vw, 35px);
+        line-height: 1.17;
+      }
+
+      .hero-panel-main .button {
+        max-width: 100%;
+        font-size: 12px;
+      }
+
+      .hero-panel-side { display: none; }
+
+      .hero-intro {
+        padding-block: var(--space-lg) var(--space-xl);
+      }
+
+      .hero-intro__statement {
+        font-size: clamp(32px, 8vw, 42px);
+        line-height: 1.2;
+      }
+
+      .projects-preview { padding-bottom: var(--space-lg); }
+      .projects-preview .intro-row { display: block; }
+      .projects-preview .intro-row p { margin-top: var(--space-sm); }
+
+      .scroll-deck {
+        height: 270svh;
+        margin-top: var(--space-md);
+      }
+
+      .scroll-deck__sticky {
+        top: 10svh;
+        height: 80svh;
+      }
+
+      .scroll-deck__stage {
+        grid-template-columns: 1fr;
+        grid-template-rows: minmax(150px, auto) minmax(0, 1fr);
+        gap: 12px;
+        width: calc(100% - 40px);
+      }
+
+      .scroll-deck__copy {
+        grid-column: 1;
+        grid-row: 1;
+        height: 100%;
+        min-height: 150px;
+      }
+
+      .scroll-deck__copy-index { margin-bottom: 8px; font-size: 12px; }
+      .scroll-deck__copy-item h3 { margin-bottom: 8px; font-size: 21px; }
+      .scroll-deck__copy-item p { font-size: 14px; line-height: 1.32; }
+      .scroll-deck__visual { grid-column: 1; grid-row: 2; }
+
+      .scroll-deck__card {
+        width: 100%;
+        max-height: 61svh;
+        aspect-ratio: 4 / 5;
+      }
+
+      .scroll-deck__card[data-card="1"] {
+        transform: translate(calc(-50% + 10px), calc(-50% + 22px)) scale(.93);
+      }
+
+      .scroll-deck__card[data-card="2"] {
+        transform: translate(calc(-50% + 20px), calc(-50% + 44px)) scale(.86);
+      }
+
+      .scroll-deck__project-button {
+        left: 30px;
+        bottom: 30px;
+        gap: 10px;
+        width: calc(100% - 60px);
+        height: 86px;
+        padding: 8px;
+      }
+
+      .scroll-deck__arrow-box {
+        flex: 0 0 70px;
+        width: 70px;
+        height: 70px;
+      }
+
+      .scroll-deck__arrow-box svg { width: 28px; height: 28px; }
+
+      .scroll-deck__project-name {
+        padding-left: 0;
+        font-size: clamp(15px, 4vw, 21px);
+        line-height: 1.12;
+      }
+
+      .scroll-deck__caption {
+        right: 0;
+        bottom: -22px;
+        left: 0;
+        font-size: 10px;
+      }
+
+      .scroll-deck__after {
+        display: block;
+        padding-top: var(--space-md);
+      }
+
+      .scroll-deck__after p { margin-top: var(--space-sm); }
+
+      .services-preview {
+        padding-block: var(--space-xl);
+      }
+
+      .services-preview .title { max-width: 100%; }
+      .services-preview .description { margin-bottom: var(--space-md); }
+      .service-tile { min-height: 280px; }
+
+      .about-section {
+        padding-block: var(--space-xl);
+      }
+
+      .people-grid { margin-top: var(--space-md); }
+
+      .method-section {
+        padding-block: 0 var(--space-xl);
+      }
+
+      .method-section > .container {
+        padding-top: var(--space-xl);
+      }
+
+      .process-list {
+        gap: 18px;
+        padding-top: var(--space-sm);
+      }
+
+      .process-card {
+        min-height: 126px;
+        padding: 18px 18px 18px 30px;
+      }
+
+      .process-card__number { flex-basis: 40px; font-size: 18px; }
+      .process-card__text strong { font-size: 22px; }
+      .process-card__text span { font-size: 16px; line-height: 1.3; }
+
+      .page-main { padding-top: var(--space-lg); }
+      .page-intro { padding-bottom: var(--space-md); }
+
+      .detail-data {
+        grid-template-columns: 1fr;
+        margin: var(--space-md) 0 var(--space-lg);
+      }
+
+      .detail-hero { aspect-ratio: 4 / 3; }
+
+      .footer {
+        padding: var(--space-lg) 0 var(--space-sm);
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+        padding-bottom: var(--space-lg);
+      }
+
+      .footer-newsletter { grid-column: auto; }
+      .footer-bottom { display: block; }
+      .footer-bottom span { display: block; margin-bottom: 10px; }
+    }
+
+    @media (max-height: 650px) and (min-width: 768px) {
+      .hero-panels {
+        height: min(
+          220px,
+          calc(100svh - var(--header-top) - var(--header-height) - 45px)
+        );
+        bottom: 18px;
+      }
+
+      .hero-panel-main h1 { font-size: clamp(25px, 3vw, 40px); }
+    }
+
+    @media (max-height: 600px) and (max-width: 767px) {
+      .hero-panel-main { min-height: 205px; padding: 15px; }
+      .hero-panel-main h1 { font-size: clamp(20px, 6vw, 27px); }
+
+      .hero-panel-main .button {
+        min-height: 40px;
+        padding: 8px 12px;
+        font-size: 11px;
+      }
+    }
+
+    @media (hover: none) {
+      .scroll-deck__card[data-interactive="true"]
+      .scroll-deck__project-button {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+
+      .scroll-deck { height: auto; }
+      .scroll-deck__sticky { position: static; height: auto; }
+
+      .scroll-deck__stage {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 22px;
+        height: auto;
+      }
+
+      .scroll-deck__copy {
+        display: grid;
+        grid-column: 1;
+        gap: 16px;
+        height: auto;
+      }
+
+      .scroll-deck__copy-item,
+      .scroll-deck__copy-item[data-copy="0"] {
+        position: static;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      .scroll-deck__visual {
+        display: grid;
+        grid-column: 1;
+        gap: 24px;
+        height: auto;
+      }
+
+      .scroll-deck__card,
+      .scroll-deck__card[data-card="0"],
+      .scroll-deck__card[data-card="1"],
+      .scroll-deck__card[data-card="2"] {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: 100%;
+        max-height: none;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      .scroll-deck__caption { position: static; }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="app"></div>
+
+  <script>
+    /* Foto dimostrative: sostituire con asset ADFT autorizzati. */
+    const photos = {
+      hero: "https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=1800&q=82",
+      a: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1100&q=80",
+      b: "https://images.unsplash.com/photo-1511818966892-d7d671e672a2?w=1100&q=80",
+      c: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1100&q=80",
+      d: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=1100&q=80"
+    };
+
+    const arrow = `
+      <svg width="18" height="18" viewBox="0 0 18 18"
+           fill="none" aria-hidden="true" focusable="false">
+        <path d="M2 9h13m-5-5 5 5-5 5"
+              stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+    `;
+
+    const diagonalArrow = `
+      <svg viewBox="0 0 80 80"
+           fill="none" aria-hidden="true" focusable="false">
+        <path d="M16 64 64 16M31 16h33v33"
+              stroke="currentColor" stroke-width="3"
+              stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    `;
+
+    const projectButtonShape = `
+      <svg class="scroll-deck__button-shape"
+           viewBox="0 0 360 124"
+           preserveAspectRatio="none"
+           fill="none" aria-hidden="true" focusable="false">
+        <path
+          d="M10 0H280L355 43C358 45 360 48 360 53V114C360 119.523 355.523 124 350 124H10C4.477 124 0 119.523 0 114V10C0 4.477 4.477 0 10 0Z"
+          fill="#FFFFFF"/>
+      </svg>
+    `;
+
+    const heroMainShape = `
+      <svg class="hero-panel-shape"
+           viewBox="0 0 800 260"
+           preserveAspectRatio="none"
+           fill="none" aria-hidden="true" focusable="false">
+        <path
+          d="M20 0H628Q634 0 640 4L790 96Q800 102 800 114V240Q800 260 780 260H20Q0 260 0 240V20Q0 0 20 0Z"
+          fill="#FFFFFF"/>
+      </svg>
+    `;
+
+    const heroSideShape = `
+      <svg class="hero-panel-shape"
+           viewBox="0 0 300 260"
+           preserveAspectRatio="none"
+           fill="none" aria-hidden="true" focusable="false">
+        <path
+          d="M20 0H280Q300 0 300 20V240Q300 260 280 260H245Q240 260 234 256L10 117Q0 111 0 99V20Q0 0 20 0Z"
+          fill="#FFFFFF"/>
+      </svg>
+    `;
+
+    const services = [
+      ["Ingegneria strutturale", "Progettazione e verifica di strutture nuove ed esistenti."],
+      ["Impianti meccanici e tecnologici", "Progettazione di sistemi impiantistici efficienti e integrati con l’opera."],
+      ["Direzione lavori", "Controllo tecnico e operativo durante la realizzazione."],
+      ["Sicurezza nei cantieri", "Coordinamento della sicurezza dalla progettazione all’esecuzione."],
+      ["BIM", "Modellazione, coordinamento e verifica digitale del progetto."],
+      ["Coordinamento interdisciplinare", "Gestione delle relazioni tra competenze, informazioni e soggetti coinvolti."]
+    ];
+
+    const people = [
+      ["Alessandro Ansaldi", "Profilo in preparazione", photos.a],
+      ["Domenico Putignano", "Ingegneria strutturale e project management", photos.b],
+      ["Fabrizio Origlia", "Profilo in preparazione", photos.c],
+      ["Tomaso Sabatini", "Profilo in preparazione", photos.d]
+    ];
+
+    /* Non sono progetti reali di ADFT. */
+    const projects = [
+      ["Progetto da inserire", "Sanitario", photos.a],
+      ["Progetto da inserire", "Scolastico", photos.b],
+      ["Progetto da inserire", "Industriale", photos.c],
+      ["Progetto da inserire", "Riqualificazione", photos.d],
+      ["Progetto da inserire", "Residenziale", photos.a],
+      ["Progetto da inserire", "Infrastrutturale", photos.b]
+    ];
+
+    const deckCopy = [
+      {
+        title: "Titolo progetto uno",
+        description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer vitae arcu sed lorem dictum."
+      },
+      {
+        title: "Titolo progetto due",
+        description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi posuere, sapien non volutpat."
+      },
+      {
+        title: "Titolo progetto tre",
+        description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed tincidunt nunc at magna pretium."
+      }
+    ];
+
+    function header(home = false) {
+      return `
+        <header class="header ${home ? "header--home" : ""}">
+          <div class="header-inner">
+            <button class="menu-trigger" id="menu-trigger"
+                    type="button" aria-label="Apri navigazione"
+                    aria-expanded="false" aria-controls="header-nav">☰</button>
+
+            <nav class="header-nav" id="header-nav"
+                 aria-label="Navigazione principale">
+              <a href="#/">Home</a>
+              <a href="#/servizi">Servizi</a>
+              <a href="#/team">Team</a>
+              <a href="#/progetti">Progetti</a>
+              <a href="#/contatti">Contattaci</a>
+            </nav>
+
+            <a class="logo" href="#/" aria-label="ADFT Ingegneria, homepage">
+              <img class="logo__img" src="assets/images/logo_main.png" alt="ADFT Ingegneria" width="1892" height="437" fetchpriority="high">
+            </a>
+
+            <div class="header-actions">
+              <span class="social-pending"
+                    title="Link LinkedIn ufficiale da inserire">in</span>
+              <a class="button button--small" href="#/contatti">
+                Contattaci
+              </a>
+            </div>
+          </div>
+        </header>
+      `;
+    }
+
+    function footer() {
+      return `
+        
+      `;
+    }
+
+    function serviceTiles() {
+      return services.map((item, index) => `
+        <article class="service-tile">
+          <span class="service-tile__number">
+            ${String(index + 1).padStart(2, "0")}
+          </span>
+          <h3>${item[0]}</h3>
+          <p>${item[1]}</p>
+          <a class="arrow-link" href="#/servizi"
+             aria-label="Scopri il servizio ${item[0]}">
+            Scopri di più ${arrow}
+          </a>
+        </article>
+      `).join("");
+    }
+
+    function peopleCards() {
+      return people.map((person, index) => `
+        <article class="person-card">
+          <div class="person-card__image">
+            <img src="${person[2]}"
+                 alt="Immagine temporanea; ritratto di ${person[0]} da inserire"
+                 loading="lazy">
+          </div>
+          <div class="person-card__body">
+            <h3>${person[0]}</h3>
+            <p>${person[1]}</p>
+            ${index === 1 ? `
+              <a class="arrow-link" href="#/team/domenico"
+                 aria-label="Leggi il profilo di Domenico Putignano">
+                Leggi il profilo ${arrow}
+              </a>
+            ` : ""}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function method() {
+      const steps = [
+        ["Comprendere", "Analizzare il contesto, le esigenze, i vincoli normativi e le condizioni operative."],
+        ["Integrare", "Mettere in relazione le diverse competenze fin dalle prime fasi del progetto."],
+        ["Coordinare", "Gestire responsabilità, informazioni e interlocutori attraverso un processo condiviso."],
+        ["Verificare", "Controllare coerenza e realizzabilità prima e durante l’esecuzione."]
+      ];
+
+      return `
+        <section class="method-section" aria-labelledby="method-title">
+          <div class="container grid-2">
+            <div>
+              <span class="label">Metodo</span>
+              <h2 class="title" id="method-title">
+                Competenze diverse, coordinate in un unico processo.
+              </h2>
+              <p class="body-copy">
+                Ogni progetto nasce all’interno di un sistema di vincoli,
+                obiettivi e relazioni. ADFT parte dalla comprensione del
+                contesto per definire soluzioni tecniche coerenti,
+                verificabili e realizzabili.
+              </p>
+              <p class="body-copy">
+                Ingegneria strutturale, impianti, sicurezza, direzione lavori,
+                coordinamento e BIM vengono integrati lungo le diverse
+                fasi dell’incarico.
+              </p>
+            </div>
+
+            <div class="process-list"
+                 aria-label="Le quattro azioni del metodo">
+              ${steps.map((step, index) => `
+                <button class="process-card" type="button"
+                        aria-pressed="${index === 0 ? "true" : "false"}">
+                  <span class="process-card__number">
+                    ${String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span class="process-card__text">
+                    <strong>${step[0]}</strong>
+                    <span>${step[1]}</span>
+                  </span>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function scrollDeck() {
+      const cards = [
+        { index: 2, image: photos.c },
+        { index: 1, image: photos.b },
+        { index: 0, image: photos.a }
+      ];
+
+      return `
+        <div class="scroll-deck" id="projects-scroll-deck">
+          <div class="scroll-deck__sticky">
+            <div class="scroll-deck__stage"
+                 aria-label="Galleria fotografica dimostrativa dei progetti">
+
+              <div class="scroll-deck__copy"
+                   aria-label="Descrizioni dei progetti dimostrativi">
+                ${deckCopy.map((item, index) => `
+                  <div class="scroll-deck__copy-item"
+                       data-copy="${index}"
+                       aria-hidden="${index === 0 ? "false" : "true"}">
+                    <span class="scroll-deck__copy-index">
+                      ${String(index + 1).padStart(2, "0")} / 03
+                    </span>
+                    <h3>${item.title}</h3>
+                    <p>${item.description}</p>
+                  </div>
+                `).join("")}
+              </div>
+
+              <div class="scroll-deck__visual">
+                ${cards.map(card => `
+                  <figure class="scroll-deck__card"
+                          data-card="${card.index}"
+                          data-interactive="${card.index === 0}">
+                    <img src="${card.image}"
+                         alt="Fotografia architettonica dimostrativa, da sostituire"
+                         loading="lazy">
+
+                    <button class="scroll-deck__project-button"
+                            type="button"
+                            data-project="${card.index + 1}"
+                            tabindex="${card.index === 0 ? "0" : "-1"}"
+                            aria-label="Apri la scheda dimostrativa del progetto ${card.index + 1}">
+                      ${projectButtonShape}
+                      <span class="scroll-deck__arrow-box">
+                        ${diagonalArrow}
+                      </span>
+                      <span class="scroll-deck__project-name">
+                        <span>Nome</span>
+                        <span>Progetto</span>
+                      </span>
+                    </button>
+                  </figure>
+                `).join("")}
+
+                <div class="scroll-deck__caption" aria-hidden="true">
+                  <span>Progetti / Una visione coordinata</span>
+                  <span id="scroll-deck-counter">01 — 03</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="container scroll-deck__after">
+          <a class="button" href="#/progetti">
+            Esplora i progetti ${arrow}
+          </a>
+          <p>
+            Fotografie dimostrative: saranno sostituite
+            con immagini dei progetti ADFT.
+          </p>
+        </div>
+      `;
+    }
+
+    function home() {
+      return `
+        ${header(true)}
+
+        <main>
+          <section class="home-hero" aria-labelledby="home-title">
+            <div class="hero-visual">
+              <img src="${photos.hero}" alt="" fetchpriority="high">
+
+              <div class="container hero-panels">
+                <div class="hero-panel-main">
+                  ${heroMainShape}
+                  <h1 id="home-title">
+                    Progettare significa dare forma alle possibilità.
+                  </h1>
+                  <a class="button" href="#/progetti">
+                    Esplora i progetti
+                  </a>
+                </div>
+
+                <div class="hero-panel-side" aria-hidden="true">
+                  ${heroSideShape}
+                </div>
+              </div>
+            </div>
+
+            <div class="container hero-intro">
+              <p class="hero-intro__statement">
+                ADFT è una società di ingegneria che integra
+                competenze strutturali, impiantistiche e di sicurezza
+                per affrontare ogni progetto con una visione
+                coordinata, dalla prima analisi alla realizzazione.
+              </p>
+            </div>
+          </section>
+
+          <section class="projects-preview"
+                   aria-labelledby="home-projects">
+            <div class="container intro-row">
+                                       </div>
+            ${scrollDeck()}
+          </section>
+
+          <section class="services-preview"
+                   aria-labelledby="home-services">
+            <div class="container">
+              <span class="label">Servizi</span>
+              <h2 class="title" id="home-services">
+                Competenze integrate per ogni fase del progetto.
+              </h2>
+              <p class="description">
+                Progettazione, coordinamento e controllo in un’unica
+                struttura tecnica, mettendo in relazione discipline
+                e responsabilità diverse.
+              </p>
+
+              <div class="grid-3 service-grid">
+                ${serviceTiles()}
+              </div>
+            </div>
+          </section>
+
+          <section class="about-section" aria-labelledby="about-title">
+            <div class="container">
+              <span class="label">Chi siamo</span>
+              <h2 class="title" id="about-title">
+                Quattro nomi, una responsabilità condivisa.
+              </h2>
+              <p class="lead">
+                ADFT nasce dall’incontro di quattro esperienze e da una
+                visione condivisa: dare forma a progetti solidi,
+                consapevoli e capaci di durare.
+              </p>
+              <p class="body-copy">
+                Le iniziali di Alessandro Ansaldi, Domenico Putignano,
+                Fabrizio Origlia e Tomaso Sabatini diventano
+                il nome della società.
+              </p>
+
+              <div class="grid-3 people-grid">
+                ${peopleCards()}
+              </div>
+            </div>
+          </section>
+
+          ${method()}
+        </main>
+
+        ${footer()}
+      `;
+    }
+
+    function servicesPage() {
+      return `
+        ${header()}
+
+        <main class="page-main page-surface">
+          <section class="container page-intro">
+            <span class="label">Servizi</span>
+            <h1>Governare la complessità, dare coerenza al progetto.</h1>
+            <p class="lead">
+              Ogni intervento nasce dall’incontro tra esigenze,
+              vincoli, competenze e responsabilità differenti.
+              ADFT mette questi elementi in relazione.
+            </p>
+          </section>
+
+          <section class="container" aria-labelledby="services-list-title">
+            <h2 class="title" id="services-list-title">
+              Competenze diverse, una visione coordinata.
+            </h2>
+            <div class="grid-3 service-page-grid">
+              ${services.map((item, index) => `
+                <article class="service-page-card">
+                  <span class="label">
+                    ${String(index + 1).padStart(2, "0")}
+                  </span>
+                  <h3>${item[0]}</h3>
+                  <p>${item[1]}</p>
+                </article>
+              `).join("")}
+            </div>
+          </section>
+
+          ${method()}
+        </main>
+
+        ${footer()}
+      `;
+    }
+
+    function teamPage() {
+      return `
+        ${header()}
+
+        <main class="page-main page-surface">
+          <section class="container page-intro">
+            <span class="label">Team</span>
+            <h1>Quattro nomi, un’identità.</h1>
+            <p class="lead">
+              ADFT raccoglie le iniziali di Alessandro Ansaldi,
+              Domenico Putignano, Fabrizio Origlia e Tomaso Sabatini.
+            </p>
+            <p class="body-copy">
+              La scelta del nome esprime un principio:
+              rendere riconoscibili le persone che compongono
+              la società e assumere direttamente la responsabilità
+              delle decisioni progettuali.
+            </p>
+          </section>
+
+          <section class="container"
+                   style="padding-bottom:var(--space-xl)"
+                   aria-labelledby="people-title">
+            <h2 class="title" id="people-title">I soci</h2>
+            <div class="grid-3">${peopleCards()}</div>
+          </section>
+
+          <section class="container"
+                   style="padding-block:var(--space-xl)">
+            <span class="label">Lavora con noi</span>
+            <h2 class="title">Il team si allarga.</h2>
+            <p class="body-copy">
+              Le posizioni aperte saranno collegate al profilo
+              LinkedIn ufficiale quando verrà fornito l’URL.
+            </p>
+          </section>
+        </main>
+
+        ${footer()}
+      `;
+    }
+
+    function domenicoPage() {
+      return `
+        ${header()}
+
+        <main class="page-main page-surface">
+          <article class="container"
+                   style="padding-bottom:var(--space-2xl)">
+            <a class="arrow-link back-link" href="#/team">
+              ← Torna al team
+            </a>
+            <span class="label">I soci</span>
+            <h1 class="title" style="color:var(--brand-dark)">
+              Domenico Putignano
+            </h1>
+            <p class="lead">
+              Ingegneria strutturale e project management.
+            </p>
+
+            <div class="grid-2"
+                 style="margin-top:var(--space-lg);align-items:start">
+              <div class="detail-hero">
+                <img src="${photos.b}"
+                     alt="Immagine temporanea, ritratto di Domenico Putignano da inserire"
+                     loading="lazy">
+              </div>
+              <div class="body-copy">
+                <p>
+                  Ingegnere edile, iscritto all’Ordine degli
+                  Ingegneri della Provincia di Torino dal 2021,
+                  opera nella progettazione strutturale, nelle
+                  verifiche e nella gestione tecnica delle commesse.
+                </p>
+                <p>
+                  Ha partecipato allo sviluppo di progetti complessi
+                  all’interno di gruppi di lavoro strutturati,
+                  collaborando alle attività di progettazione,
+                  supporto alla direzione lavori e coordinamento
+                  interdisciplinare, anche attraverso la metodologia BIM.
+                </p>
+                <p>Possiede la certificazione ISIPM in project management.</p>
+              </div>
+            </div>
+          </article>
+        </main>
+
+        ${footer()}
+      `;
+    }
+
+    function projectsPage() {
+      return `
+        ${header()}
+
+        <main class="page-main page-surface">
+          <section class="container page-intro">
+            <span class="label">Progetti</span>
+            <h1>Progettare significa dare forma alle possibilità.</h1>
+            <p class="lead">
+              Una selezione di interventi nei settori
+              dell’ingegneria strutturale, impiantistica
+              e della sicurezza, sviluppati per committenti
+              pubblici e privati.
+            </p>
+            <p class="body-copy">
+              Le schede sotto sono segnaposto di impaginazione:
+              non rappresentano lavori realizzati da ADFT.
+            </p>
+          </section>
+
+          <section class="container" aria-label="Archivio dimostrativo">
+            <div class="filters" role="group"
+                 aria-label="Filtra le schede dimostrative">
+              ${[
+                "Tutti", "Sanitario", "Scolastico", "Industriale",
+                "Riqualificazione", "Residenziale", "Infrastrutturale"
+              ].map((category, index) => `
+                <button class="filter" type="button"
+                        data-filter="${category}"
+                        aria-pressed="${index === 0 ? "true" : "false"}">
+                  ${category}
+                </button>
+              `).join("")}
+            </div>
+
+            <div class="grid-3 projects-page-grid">
+              ${projects.map((project, index) => `
+                <article class="photo-card"
+                         data-category="${project[1]}">
+                  <a class="photo-card__image"
+                     href="#/progetto/demo-${index + 1}"
+                     aria-label="Apri scheda dimostrativa ${index + 1}">
+                    <img src="${project[2]}"
+                         alt="Fotografia dimostrativa non riferita a un progetto ADFT"
+                         loading="lazy">
+                  </a>
+                  <div class="photo-card__body">
+                    <h3>${project[0]}</h3>
+                    <p>
+                      Settore ${project[1].toLowerCase()}.
+                      Contenuti e dati tecnici da inserire
+                      dopo l’approvazione.
+                    </p>
+                    <a class="arrow-link"
+                       href="#/progetto/demo-${index + 1}">
+                      Apri la scheda ${arrow}
+                    </a>
+                  </div>
+                </article>
+              `).join("")}
+            </div>
+          </section>
+        </main>
+
+        ${footer()}
+      `;
+    }
+
+    function projectDetail(number) {
+      const index = Math.max(
+        0,
+        Math.min(projects.length - 1, Number(number) - 1)
+      );
+      const project = projects[index];
+
+      return `
+        ${header()}
+
+        <main class="page-main page-surface">
+          <article class="container"
+                   style="padding-bottom:var(--space-2xl)">
+            <a class="arrow-link back-link" href="#/progetti">
+              ← Torna ai progetti
+            </a>
+            <span class="label">
+              Scheda dimostrativa /
+              ${String(index + 1).padStart(2, "0")}
+            </span>
+            <h1 class="title" style="color:var(--brand-dark)">
+              Nome progetto da inserire
+            </h1>
+            <p class="lead">
+              La struttura di questa pagina riproduce
+              il modello di dettaglio. I dati dell’intervento
+              devono essere forniti e approvati da ADFT.
+            </p>
+
+            <div class="detail-hero">
+              <img src="${project[2]}"
+                   alt="Immagine dimostrativa, progetto reale da inserire">
+            </div>
+
+            <dl class="detail-data">
+              <div><dt>Luogo</dt><dd>Da inserire</dd></div>
+              <div><dt>Anno</dt><dd>Da inserire</dd></div>
+              <div><dt>Settore</dt><dd>Da confermare</dd></div>
+              <div><dt>Stato</dt><dd>Da inserire</dd></div>
+              <div><dt>Committente</dt><dd>Da inserire</dd></div>
+              <div><dt>Superficie</dt><dd>Da inserire</dd></div>
+            </dl>
+
+            <div style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap">
+              <a class="arrow-link"
+                 href="#/progetto/demo-${index === 0 ? projects.length : index}">
+                ← Indietro
+              </a>
+              <a class="arrow-link"
+                 href="#/progetto/demo-${(index + 1) % projects.length + 1}">
+                Avanti ${arrow}
+              </a>
+            </div>
+          </article>
+        </main>
+
+        ${footer()}
+      `;
+    }
+
+    function contactPage() {
+      return `
+        ${header()}
+
+        <main class="page-main page-surface">
+          <section class="container"
+                   style="min-height:480px;padding-bottom:var(--space-2xl)">
+            <span class="label">Contattaci</span>
+            <h1 class="title" style="color:var(--brand-dark)">
+              Entusiasta di lavorare insieme
+              al tuo prossimo progetto?
+            </h1>
+            <p class="lead">
+              Raccontaci il tuo intervento.
+              I recapiti reali e il modulo di contatto
+              saranno collegati prima della pubblicazione.
+            </p>
+            <p class="body-copy">
+              Email: da inserire<br>
+              Telefono: da inserire<br>
+              Sede: da inserire
+            </p>
+          </section>
+        </main>
+
+        ${footer()}
+      `;
+    }
+
+    /*
+     * Scroll deck: le foto restano opache e salgono.
+     * I testi salgono e si dissolvono.
+     */
+    let destroyScrollDeck = () => {};
+
+    function initScrollDeck() {
+      const deck = document.getElementById("projects-scroll-deck");
+      if (!deck) return () => {};
+
+      const sticky = deck.querySelector(".scroll-deck__sticky");
+      const cards = [...deck.querySelectorAll(".scroll-deck__card")];
+      const copies = [...deck.querySelectorAll(".scroll-deck__copy-item")];
+      const counter = document.getElementById("scroll-deck-counter");
+      const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      );
+
+      let frame = 0;
+
+      const clamp = (value, min, max) =>
+        Math.min(max, Math.max(min, value));
+
+      const smoothstep = value => {
+        const x = clamp(value, 0, 1);
+        return x * x * (3 - 2 * x);
+      };
+
+      function render() {
+        frame = 0;
+
+        if (reducedMotion.matches) {
+          cards.forEach(card => {
+            card.style.transform = "";
+            card.style.opacity = "";
+            card.style.zIndex = "";
+            card.dataset.interactive = "true";
+            card.querySelector(".scroll-deck__project-button").tabIndex = 0;
+          });
+
+          copies.forEach(copy => {
+            copy.style.opacity = "";
+            copy.style.transform = "";
+            copy.setAttribute("aria-hidden", "false");
+          });
+
+          counter.textContent = "01 — 03";
+          return;
+        }
+
+        const rect = deck.getBoundingClientRect();
+        const mobile = window.innerWidth < 768;
+        const stickyTop = sticky.getBoundingClientRect().top;
+
+        /*
+         * Il tratto utile comprende il percorso durante il quale
+         * lo sticky resta fissato. Non cambia il funzionamento
+         * del carosello: cambia solo la spaziatura tra sezioni.
+         */
+        const topOffset = window.innerHeight * .10;
+        const travel = Math.max(1, rect.height - sticky.offsetHeight);
+        const progress = clamp(
+          (topOffset - rect.top) / travel,
+          0,
+          1
+        );
+
+        const position = progress * 2;
+        const offsetX = mobile ? 10 : 38;
+        const offsetY = mobile ? 22 : 107;
+        const activeIndex = Math.min(2, Math.floor(position + .001));
+
+        cards.forEach(card => {
+          const index = Number(card.dataset.card);
+          const distance = index - position;
+          const button = card.querySelector(
+            ".scroll-deck__project-button"
+          );
+          const active = index === activeIndex;
+
+          card.style.zIndex = String(3 - index);
+          card.style.opacity = "1";
+          card.dataset.interactive = String(active);
+          button.tabIndex = active ? 0 : -1;
+
+          if (distance >= 0) {
+            const depth = clamp(distance, 0, 2);
+            const scale = mobile
+              ? 1 - depth * .07
+              : 1 - depth * .091;
+
+            card.style.transform =
+              `translate(` +
+              `calc(-50% + ${depth * offsetX}px), ` +
+              `calc(-50% + ${depth * offsetY}px)` +
+              `) scale(${scale})`;
+          } else {
+            const leaving = smoothstep(-distance);
+            card.style.transform =
+              `translate(-50%, calc(-50% - ${leaving * 150}%))`;
+          }
+        });
+
+        const outgoingTravel = mobile ? 64 : 110;
+        const incomingTravel = mobile ? 42 : 70;
+
+        copies.forEach(copy => {
+          const index = Number(copy.dataset.copy);
+          const distance = index - position;
+          let opacity;
+          let textOffsetY;
+
+          if (distance < 0) {
+            const leaving = smoothstep(-distance);
+            opacity = 1 - leaving;
+            textOffsetY = -outgoingTravel * leaving;
+          } else {
+            const entering = smoothstep(distance);
+            opacity = 1 - entering;
+            textOffsetY = incomingTravel * entering;
+          }
+
+          copy.style.opacity = String(opacity);
+          copy.style.transform =
+            `translateY(calc(-50% + ${textOffsetY}px))`;
+
+          copy.setAttribute(
+            "aria-hidden",
+            String(index !== Math.round(position))
+          );
+        });
+
+        counter.textContent =
+          `${String(activeIndex + 1).padStart(2, "0")} — 03`;
+      }
+
+      function requestRender() {
+        if (!frame) frame = requestAnimationFrame(render);
+      }
+
+      window.addEventListener("scroll", requestRender, { passive: true });
+      window.addEventListener("resize", requestRender);
+      reducedMotion.addEventListener("change", requestRender);
+      requestRender();
+
+      return () => {
+        window.removeEventListener("scroll", requestRender);
+        window.removeEventListener("resize", requestRender);
+        reducedMotion.removeEventListener("change", requestRender);
+        if (frame) cancelAnimationFrame(frame);
+      };
+    }
+
+    function bindInteractions() {
+      const trigger = document.getElementById("menu-trigger");
+      const nav = document.getElementById("header-nav");
+
+      trigger?.addEventListener("click", () => {
+        const open = trigger.getAttribute("aria-expanded") !== "true";
+        trigger.setAttribute("aria-expanded", String(open));
+        trigger.setAttribute(
+          "aria-label",
+          open ? "Chiudi navigazione" : "Apri navigazione"
+        );
+        nav.classList.toggle("open", open);
+      });
+
+      document.querySelectorAll(
+        ".scroll-deck__project-button"
+      ).forEach(button => {
+        button.addEventListener("click", () => {
+          location.hash = `#/progetto/demo-${button.dataset.project}`;
+        });
+      });
+
+      document.querySelectorAll(".process-card").forEach(card => {
+        card.addEventListener("click", () => {
+          document.querySelectorAll(".process-card").forEach(item => {
+            item.setAttribute("aria-pressed", "false");
+          });
+          card.setAttribute("aria-pressed", "true");
+        });
+      });
+
+      document.querySelectorAll(".filter").forEach(button => {
+        button.addEventListener("click", () => {
+          const category = button.dataset.filter;
+
+          document.querySelectorAll(".filter").forEach(item => {
+            item.setAttribute("aria-pressed", String(item === button));
+          });
+
+          document.querySelectorAll(".photo-card").forEach(card => {
+            card.hidden =
+              category !== "Tutti" &&
+              card.dataset.category !== category;
+          });
+        });
+      });
+    }
+
+    function route() {
+      destroyScrollDeck();
+
+      const path = decodeURIComponent(location.hash.slice(1) || "/");
+      let html;
+      let title;
+
+      if (path === "/" || path === "") {
+        html = home();
+        title = "ADFT Ingegneria — Home";
+      } else if (path === "/servizi") {
+        html = servicesPage();
+        title = "Servizi — ADFT Ingegneria";
+      } else if (path === "/team") {
+        html = teamPage();
+        title = "Team — ADFT Ingegneria";
+      } else if (path === "/team/domenico") {
+        html = domenicoPage();
+        title = "Domenico Putignano — ADFT Ingegneria";
+      } else if (path === "/progetti") {
+        html = projectsPage();
+        title = "Progetti — ADFT Ingegneria";
+      } else if (/^\/progetto\/demo-[1-6]$/.test(path)) {
+        html = projectDetail(path.split("-").pop());
+        title = "Scheda progetto dimostrativa — ADFT Ingegneria";
+      } else if (path === "/contatti") {
+        html = contactPage();
+        title = "Contatti — ADFT Ingegneria";
+      } else {
+        html = `
+          ${header()}
+          <main class="container page-main" style="min-height:60vh">
+            <h1 class="title">Pagina non trovata</h1>
+            <a class="button" href="#/">Torna alla Home</a>
+          </main>
+          ${footer()}
+        `;
+        title = "Pagina non trovata — ADFT Ingegneria";
+      }
+
+      document.title = title;
+      document.getElementById("app").innerHTML = html;
+      window.scrollTo(0, 0);
+
+      bindInteractions();
+      destroyScrollDeck = initScrollDeck();
+    }
+
+    window.addEventListener("hashchange", route);
+    route();
+  </script>
+</body>
+</html>

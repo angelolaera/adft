@@ -1,0 +1,845 @@
+/* Sezioni: Servizi, Chi Siamo, Metodo */
+
+.services-preview {
+  position: relative;
+  width: 100%;
+  padding-top: 74px;
+  padding-bottom: 243px;
+  color: var(--services-text, #fff);
+  background: var(--services-bg, linear-gradient(180deg, #3E0B15 23.0%, rgba(164, 29, 56, 0.50) 135.8%), #3E0B15);
+}
+
+.services-preview .label {
+  color: #ffffff;
+  margin-bottom: 23.5px;
+}
+
+.services-preview .title {
+  max-width: 684.5px;
+  margin-bottom: 9.4px;
+  color: #ffffff;
+}
+
+.services-preview .description {
+  max-width: 592.1px;
+  margin-bottom: 34.4px;
+  font: 300 18px/1.3 "Archivo", sans-serif;
+  letter-spacing: 0;
+  color: #ffffff;
+}
+
+.service-grid {
+  align-items: stretch;
+}
+
+.service-tile {
+  --tile-radius: var(--radius, 20px);
+  --tile-pad: 0px;
+  display: flex;
+  flex-direction: column;
+  min-height: 485.8px;
+  padding: var(--tile-pad);
+  border: 0;
+  border-radius: var(--tile-radius);
+  background: #fff;
+  overflow: hidden;
+  color: #000;
+  transition: transform var(--ease), box-shadow var(--ease);
+}
+
+.service-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .12);
+}
+
+.service-tile__image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 426 / 229;
+  border-radius: max(0px, calc(var(--tile-radius) - var(--tile-pad))) max(0px, calc(var(--tile-radius) - var(--tile-pad))) 0 0;
+  overflow: hidden;
+  background: var(--line);
+}
+
+.service-tile__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--ease);
+}
+
+.service-tile:hover .service-tile__image img {
+  transform: scale(1.03);
+}
+
+.service-tile__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 38.6px 36px 48px;
+}
+
+.service-tile h3 {
+  margin: 0 0 29px;
+  color: var(--brand-dark);
+  font: 500 30px/1.2 "Space Grotesk", sans-serif;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.service-tile p {
+  margin: 0 0 29px;
+  font: 300 20px/1.2 "Archivo", sans-serif;
+  letter-spacing: 0;
+  color: #000000;
+}
+
+.service-tile .arrow-link {
+  margin-top: auto;
+  color: var(--brand);
+}
+
+.stats-section {
+  position: relative;
+  width: 100%;
+  padding-block: var(--space-xl) var(--space-2xl);
+  background-color: var(--stats-section-bg, var(--bg-white));
+  overflow: hidden;
+}
+
+.stats-section>.container {
+  width: min(1420px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.stats-banner {
+  --stats-banner-radius: 36px;
+  --stats-banner-pad-y: clamp(64px, 7vw, 105px);
+  --stats-banner-pad-x: 24px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  min-height: clamp(580px, 65vh, 820px);
+  margin-inline: auto;
+  border-radius: var(--stats-banner-radius);
+  overflow: hidden;
+  padding: var(--stats-banner-pad-y) var(--stats-banner-pad-x);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+}
+
+.stats-background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.stats-background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35));
+}
+
+.stats-background img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.stats-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(20px, 2.5vw, 32px);
+  width: 100%;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: clamp(225px, 21vw, 280px);
+  padding: clamp(30px, 3.2vw, 42px) clamp(24px, 2.6vw, 34px);
+  border-radius: max(0px, calc(var(--stats-banner-radius) - var(--stats-banner-pad-x)));
+  background: #ffffff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+  transition: transform var(--ease), box-shadow var(--ease);
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.13);
+}
+
+.stat-card__label {
+  font: 600 clamp(13px, 1.1vw, 15px)/1.35 "Space Grotesk", sans-serif;
+  color: var(--brand-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 0;
+}
+
+.stat-card__value {
+  font: 500 clamp(56px, 5.8vw, 80px)/1 "Space Grotesk", sans-serif;
+  color: var(--brand-dark);
+  letter-spacing: -0.02em;
+  margin-top: 24px;
+}
+
+@media (max-width: 991px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .stats-section>.container {
+    width: calc(100% - 32px);
+  }
+
+  .stats-banner {
+    --stats-banner-radius: 22px;
+    --stats-banner-pad-y: 24px;
+    --stats-banner-pad-x: 18px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .stat-card {
+    min-height: auto;
+    padding: 22px 20px;
+    gap: 16px;
+  }
+
+  .stat-card__value {
+    margin-top: 8px;
+    font-size: 46px;
+  }
+}
+
+.about-section {
+  position: relative;
+  width: 100%;
+  padding-top: 144px;
+  padding-bottom: 192px;
+  border-radius: var(--radius-about, 23.89px);
+  background: var(--about-bg, var(--bg-white));
+  color: var(--about-text, var(--text-dark));
+  box-sizing: border-box;
+}
+
+.about-section.about-section--curved {
+  border-radius: var(--radius-about, 23.89px) var(--radius-about, 23.89px) 0 0;
+}
+
+.about-section .label {
+  margin-bottom: 23.5px;
+}
+
+.about-section .title {
+  max-width: 684.54px;
+  font: 500 50px/1.2 "Space Grotesk", sans-serif;
+  letter-spacing: 0;
+  margin-bottom: 33.6px;
+}
+
+.about-section .lead {
+  max-width: 763.4px;
+  font: 300 24px/1.3 "Archivo", sans-serif;
+  letter-spacing: 0;
+  margin-bottom: 24px;
+}
+
+.about-section .body-copy {
+  max-width: 763.4px;
+  font: 300 20px/1.2 "Archivo", sans-serif;
+  letter-spacing: 0;
+  margin-bottom: 0;
+}
+
+.people-grid {
+  margin-top: var(--space-lg);
+}
+
+/* =========================================================
+   Standard Person Card (Team page - grid-3)
+   ========================================================= */
+.grid-3 .person-card {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: #ffffff;
+}
+
+.grid-3 .person-card__image {
+  position: relative;
+  height: 430px;
+  overflow: hidden;
+  background: #f7f7f7;
+}
+
+.grid-3 .person-card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+}
+
+.grid-3 .person-card__body {
+  padding: 25px 28px 35px;
+}
+
+.grid-3 .person-card h3 {
+  margin-bottom: 9px;
+  color: var(--brand-dark);
+  font: 500 30px/1.1 "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+}
+
+.grid-3 .person-card p {
+  margin-bottom: 0;
+  font: 300 18px/1.35 "Archivo", sans-serif;
+}
+
+/* =========================================================
+   Accordion Person Card (Homepage) - 10 colonne su 12, allineato a SX
+   ========================================================= */
+.people-accordion {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+  width: calc((10 / 12) * 100% - (1 / 6) * var(--gap, 22px));
+  max-width: calc((10 / 12) * var(--container, 1322px));
+  margin-left: auto;
+  margin-right: 0;
+  margin-top: clamp(16px, 2.5vh, 28px);
+}
+
+@media (max-width: 992px) {
+  .people-accordion {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    padding-bottom: 16px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+}
+
+/* Stato base compresso (NON attivo): si dividono equamente le 10 colonne */
+.people-accordion .person-card {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 525px;
+  background: #F3F0F1;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  outline: none;
+  transition:
+    flex 0.5s cubic-bezier(0.25, 1, 0.5, 1),
+    box-shadow 0.35s var(--ease);
+}
+
+/* Stato espanso (Frame 7 da Figma: 426px x 525px, shadow 9px 6.21px 4.82px rgba(25, 33, 61, 0.08)):
+   apertura su hover, focus o stato attivo */
+.people-accordion .person-card:hover,
+.people-accordion .person-card:focus-visible,
+.people-accordion .person-card.is-active {
+  flex: 0 0 426px;
+  box-shadow: 9px 6.21px 4.82px rgba(25, 33, 61, 0.08);
+}
+
+/* Durante l'hover sull'accordion, le card non sotto il mouse si comprimono */
+.people-accordion:hover .person-card:not(:hover) {
+  flex: 1 1 0;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+}
+
+/* Contenitore Immagine */
+.people-accordion .person-card__image {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Vector 2 (Figma):
+   width: 283.31px; height: 328.93px; left: 24.98px; top: 109.57px;
+   background: linear-gradient(180deg, #3E0B15 -3.39%, rgba(164, 29, 56, 0.2) 93.15%);
+   Taglio obliquo verso la scritta ADFT e angoli armonizzati */
+.people-accordion .person-card__image::before {
+  content: "";
+  position: absolute;
+  left: 24.98px;
+  top: 109.57px;
+  width: 283.31px;
+  height: 328.93px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #3E0B15 -3.39%, rgba(164, 29, 56, 0.2) 93.15%);
+  clip-path: polygon(
+    0 18px,
+    3px 8px,
+    8px 3px,
+    18px 0,
+    74% 0,
+    100% 26%,
+    100% calc(100% - 18px),
+    calc(100% - 3px) calc(100% - 8px),
+    calc(100% - 8px) calc(100% - 3px),
+    calc(100% - 18px) 100%,
+    18px 100%,
+    8px calc(100% - 3px),
+    3px calc(100% - 8px),
+    0 calc(100% - 18px)
+  );
+  z-index: 1;
+  opacity: 0;
+  transform: scale(0.96);
+  transition:
+    opacity 0.4s var(--ease),
+    transform 0.4s var(--ease);
+}
+
+.people-accordion .person-card:hover .person-card__image::before,
+.people-accordion .person-card:focus-visible .person-card__image::before,
+.people-accordion .person-card.is-active .person-card__image::before {
+  opacity: 1;
+  transform: scale(1);
+  transition-delay: 0.08s;
+}
+
+.people-accordion:hover .person-card:not(:hover) .person-card__image::before {
+  opacity: 0;
+  transform: scale(0.96);
+  transition-delay: 0s;
+}
+
+/* Foto della persona (WhatsApp Image da Figma):
+   - Card NON attiva: posizionata a destra della scritta ADFT
+   - Card ATTIVA: width: 626.16px; height: 834.88px; left: -127.38px; top: -124.94px; */
+.people-accordion .person-card__image img {
+  position: absolute;
+  left: 65%;
+  top: 110px;
+  transform: translateX(-50%);
+  height: 415px;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  object-position: bottom center;
+  z-index: 2;
+  pointer-events: none;
+  transition:
+    left 0.5s cubic-bezier(0.25, 1, 0.5, 1),
+    top 0.5s cubic-bezier(0.25, 1, 0.5, 1),
+    width 0.5s cubic-bezier(0.25, 1, 0.5, 1),
+    height 0.5s cubic-bezier(0.25, 1, 0.5, 1),
+    transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.people-accordion .person-card:hover .person-card__image img,
+.people-accordion .person-card:focus-visible .person-card__image img,
+.people-accordion .person-card.is-active .person-card__image img {
+  left: -127.38px;
+  top: -124.94px;
+  transform: none;
+  width: 626.16px;
+  height: 834.88px;
+}
+
+.people-accordion:hover .person-card:not(:hover) .person-card__image img {
+  left: 65%;
+  top: 110px;
+  transform: translateX(-50%);
+  width: auto;
+  height: 415px;
+}
+
+/* Personalizzazione specifica card: Alessandro Ansaldi
+   La sua foto ha un'inquadratura più alta: spingiamo l'immagine
+   più in basso così il testo "ALESSANDRO ANSALDI" non si sovrappone alla testa */
+.people-accordion .person-card--alessandro .person-card__image img {
+  top: 145px;
+}
+
+.people-accordion .person-card--alessandro:hover .person-card__image img,
+.people-accordion .person-card--alessandro:focus-visible .person-card__image img,
+.people-accordion .person-card--alessandro.is-active .person-card__image img {
+  top: -48px;
+  left: -125px;
+}
+
+.people-accordion:hover .person-card--alessandro:not(:hover) .person-card__image img {
+  top: 145px;
+}
+
+/* Contenuto di testo */
+.people-accordion .person-card__content {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* Title / H1 (Figma):
+   width: 166.17px; height: 65.08px; left: 30px; top: 24.88px;
+   font-family: 'Space Grotesk'; font-weight: 500; font-size: 30px; line-height: 100%;
+   text-transform: uppercase; color: var(--brand-dark, #540c1a); */
+.people-accordion .person-card h3 {
+  position: absolute;
+  top: 24.88px;
+  left: 30px;
+  margin: 0;
+  width: max-content;
+  max-width: 175px;
+  color: var(--brand-dark, #540c1a);
+  font-family: "Space Grotesk", sans-serif;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 30px;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition:
+    opacity 0.35s var(--ease),
+    transform 0.35s var(--ease);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.people-accordion .person-card:hover h3,
+.people-accordion .person-card:focus-visible h3,
+.people-accordion .person-card.is-active h3 {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.12s;
+}
+
+.people-accordion:hover .person-card:not(:hover) h3 {
+  opacity: 0;
+  transform: translateY(-8px);
+  transition-delay: 0s;
+}
+
+/* Scritta verticale ADFT (image 11 da Figma: width: 64.58px; height: 278.99px; left: 331.84px; top: 24.88px;):
+   - Card NON attiva: in alto a sinistra (left: 24.98px; top: 24.88px;)
+   - Card ATTIVA: in alto a destra (left: 331.84px; top: 24.88px;) */
+.people-accordion .person-card__adft {
+  position: absolute;
+  top: 24.88px;
+  left: 24.98px;
+  width: 64.58px;
+  height: 278.99px;
+  z-index: 4;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font: 700 52px/1.12 "Space Grotesk", sans-serif;
+  letter-spacing: 0.04em;
+  color: #c2b5b8;
+  text-transform: uppercase;
+  user-select: none;
+  pointer-events: none;
+  transition:
+    left 0.5s cubic-bezier(0.25, 1, 0.5, 1),
+    color 0.35s var(--ease);
+}
+
+.people-accordion .person-card:hover .person-card__adft,
+.people-accordion .person-card:focus-visible .person-card__adft,
+.people-accordion .person-card.is-active .person-card__adft {
+  left: 331.84px;
+  color: #b0a0a4;
+}
+
+.people-accordion:hover .person-card:not(:hover) .person-card__adft {
+  left: 24.98px;
+  color: #c2b5b8;
+}
+
+@media (max-width: 992px) {
+  .people-accordion .person-card {
+    flex: 0 0 200px;
+    height: 460px;
+  }
+
+  .people-accordion .person-card:hover,
+  .people-accordion .person-card:focus-visible,
+  .people-accordion .person-card.is-active {
+    flex: 0 0 360px;
+  }
+
+  .people-accordion .person-card h3 {
+    font-size: 24px;
+    width: 140px;
+    top: 20px;
+    left: 22px;
+  }
+
+  .people-accordion .person-card__image::before {
+    top: 92px;
+    left: 20px;
+    width: 240px;
+    height: 280px;
+  }
+
+  .people-accordion .person-card__image img {
+    top: 100px;
+    left: 65%;
+    height: 360px;
+  }
+
+  .people-accordion .person-card:hover .person-card__image img,
+  .people-accordion .person-card.is-active .person-card__image img {
+    left: -105px;
+    top: -105px;
+    width: 532px;
+    height: 710px;
+  }
+
+  .people-accordion .person-card--alessandro .person-card__image img {
+    top: 130px;
+  }
+
+  .people-accordion .person-card--alessandro:hover .person-card__image img,
+  .people-accordion .person-card--alessandro.is-active .person-card__image img {
+    top: -42px;
+  }
+
+  .people-accordion .person-card__adft {
+    top: 20px;
+    left: 20px;
+    font-size: 44px;
+  }
+
+  .people-accordion .person-card:hover .person-card__adft,
+  .people-accordion .person-card.is-active .person-card__adft {
+    left: calc(100% - 64px);
+  }
+}
+
+@media (max-width: 600px) {
+  .people-accordion .person-card {
+    flex: 0 0 170px;
+    height: 400px;
+    border-radius: 18px;
+  }
+
+  .people-accordion .person-card:hover,
+  .people-accordion .person-card:focus-visible,
+  .people-accordion .person-card.is-active {
+    flex: 0 0 300px;
+  }
+
+  .people-accordion .person-card h3 {
+    font-size: 20px;
+    width: 120px;
+    top: 18px;
+    left: 18px;
+  }
+
+  .people-accordion .person-card__image::before {
+    top: 80px;
+    left: 16px;
+    width: 200px;
+    height: 240px;
+  }
+
+  .people-accordion .person-card__image img {
+    top: 90px;
+    left: 65%;
+    height: 310px;
+  }
+
+  .people-accordion .person-card:hover .person-card__image img,
+  .people-accordion .person-card.is-active .person-card__image img {
+    left: -90px;
+    top: -90px;
+    width: 450px;
+    height: 600px;
+  }
+
+  .people-accordion .person-card--alessandro .person-card__image img {
+    top: 115px;
+  }
+
+  .people-accordion .person-card--alessandro:hover .person-card__image img,
+  .people-accordion .person-card--alessandro.is-active .person-card__image img {
+    top: -35px;
+  }
+
+  .people-accordion .person-card__adft {
+    top: 18px;
+    left: 16px;
+    font-size: 36px;
+  }
+
+  .people-accordion .person-card:hover .person-card__adft,
+  .people-accordion .person-card.is-active .person-card__adft {
+    left: calc(100% - 54px);
+  }
+}
+
+/* =========================================================
+   Sezione Metodo (Handoff Sez. 05, 07, 09)
+   ========================================================= */
+.method-section {
+  position: relative;
+  width: 100%;
+  padding-top: 171px;
+  padding-bottom: 234px;
+  background: var(--soft);
+  color: var(--method-text, var(--text-dark));
+}
+
+.method-section > .container {
+  padding-top: 0;
+}
+
+.method-section .label {
+  margin-bottom: 7.4px;
+}
+
+.method-section .title {
+  max-width: 684.54px;
+  margin-bottom: 37.45px;
+}
+
+.method-section .body-copy {
+  max-width: 539.4px;
+  margin-bottom: 24px;
+}
+
+.method-section .body-copy:last-child {
+  margin-bottom: 0;
+}
+
+.process-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding-top: 201.4px;
+}
+
+/* Spacing verticale delle 4 cards — riferimento Figma 1:1 (Sez. 09):
+   1 Comprendere -> 2 Integrare: 38.71 px
+   2 Integrare   -> 3 Coordinare: 27.04 px
+   3 Coordinare  -> 4 Verificare: 38.71 px */
+.process-card:nth-child(1) { margin-bottom: 38.71px; }
+.process-card:nth-child(2) { margin-bottom: 27.04px; }
+.process-card:nth-child(3) { margin-bottom: 38.71px; }
+.process-card:nth-child(4) { margin-bottom: 0; }
+
+.process-card {
+  --process-card-radius: var(--radius-process, 10px);
+  --process-card-pad-y: 4px;
+  --process-card-pad-r: 28px;
+  --process-card-pad-l: 32px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 138.12px;
+  overflow: hidden;
+  padding: var(--process-card-pad-y) var(--process-card-pad-r) var(--process-card-pad-y) var(--process-card-pad-l);
+  border: 0;
+  border-left: 12.9px solid var(--mid);
+  border-radius: var(--process-card-radius);
+  background: #ffffff;
+  color: #000000;
+  text-align: left;
+  box-shadow: none;
+  cursor: pointer;
+  transition:
+    transform var(--ease),
+    box-shadow var(--ease),
+    background var(--ease),
+    border-color var(--ease);
+}
+
+/* Stato attivo ed hover (Sez. 05 & Sez. 09):
+   Active bg: #FFF4F4
+   Active accent: #8B182F (12.9 px)
+   Active shadow: 10px 10px 10px rgba(0, 0, 0, .09) */
+.process-card:hover,
+.process-card:focus-visible,
+.process-card[aria-pressed="true"] {
+  transform: translateY(-2px);
+  background: var(--active);
+  border-left-color: var(--brand);
+  box-shadow: 10px 10px 10px rgba(0, 0, 0, 0.09);
+}
+
+.process-card__text {
+  flex: 1;
+  padding-right: 20px;
+}
+
+.process-card__text strong {
+  display: block;
+  margin-bottom: 7px;
+  font: 500 29.744px/1.2 "Space Grotesk", sans-serif;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: #000000;
+  transition: color var(--ease);
+}
+
+.process-card:hover .process-card__text strong,
+.process-card:focus-visible .process-card__text strong,
+.process-card[aria-pressed="true"] .process-card__text strong {
+  color: var(--brand);
+}
+
+.process-card__text span {
+  display: block;
+  font: 300 20px/1.2 "Archivo", sans-serif;
+  letter-spacing: 0;
+  color: #000000;
+}
+
+.process-card__icon {
+  flex: 0 0 79.4px;
+  width: 79.4px;
+  height: 79.4px;
+  border-radius: max(0px, calc(var(--process-card-radius) - var(--process-card-pad-y)));
+  background: var(--brand);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: opacity var(--ease), transform var(--ease);
+}
+
+.process-card:hover .process-card__icon,
+.process-card:focus-visible .process-card__icon,
+.process-card[aria-pressed="true"] .process-card__icon {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.process-card__icon svg {
+  width: 32px;
+  height: 32px;
+}

@@ -1,0 +1,2269 @@
+/* Pagine Interne */
+
+.page-main {
+  width: 100%;
+  background: transparent;
+}
+
+.page-surface {
+  background: transparent;
+}
+
+/* Sezione Introduttiva delle pagine interne (full-bleed) */
+.page-intro-section {
+  position: relative;
+  width: 100%;
+  background: var(--page-intro-bg, var(--bg-soft));
+  color: var(--page-intro-text, var(--text-dark));
+  padding-top: var(--space-xl);
+  padding-bottom: var(--space-lg);
+}
+
+/* Sezione Introduttiva variante con sfondo bianco (Team) */
+.page-intro-section--white {
+  background: var(--bg-white, #ffffff);
+  padding-top: clamp(64px, 7vw, 110px);
+  padding-bottom: clamp(64px, 7vw, 100px);
+}
+
+.team-intro-lead {
+  max-width: 1210px;
+  margin-bottom: clamp(40px, 4.5vw, 64px);
+  color: #000000;
+  font: 500 50px/1.2 "Space Grotesk", sans-serif;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+/* Sezione Manifesto / Statement Servizi */
+.services-intro-section {
+  --services-section-space: clamp(130px, 15vw, 240px);
+  position: relative;
+  width: 100%;
+  background: var(--bg-soft, #F3F0F1);
+  padding-top: var(--services-section-space);
+  padding-bottom: calc(var(--services-section-space) + 36px);
+}
+
+.services-intro-statement {
+  max-width: 1210px;
+  margin: 0;
+  color: var(--brand-dark, #681223);
+  font: 500 50px/1.2 "Space Grotesk", sans-serif;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.desktop-break {
+  display: inline;
+}
+
+/* ==========================================================================
+   Sezione Competenze e Servizi con Accordion Interattivo
+   ========================================================================== */
+.services-competencies-section {
+  --services-section-space: clamp(130px, 15vw, 240px);
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  margin-top: -36px;
+  border-radius: clamp(28px, 3.5vw, 44px) clamp(28px, 3.5vw, 44px) 0 0;
+  background: linear-gradient(180deg, #3E0B15 23.0%, rgba(164, 29, 56, 0.50) 135.8%), #3E0B15;
+  padding-top: var(--services-section-space);
+  padding-bottom: var(--services-section-space);
+  color: #FFFFFF;
+}
+
+.services-block-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(24px, 3vw, 44px);
+  align-items: start;
+  margin-bottom: clamp(36px, 4.5vw, 56px);
+}
+
+.services-block-title-col {
+  min-width: 0;
+}
+
+.services-block-title {
+  margin: 0;
+  color: #FFFFFF;
+  font: 500 clamp(34px, 3.2vw, 46px)/1.2 "Space Grotesk", sans-serif;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.services-block-desc-col {
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+  justify-self: start;
+  text-align: left;
+}
+
+.services-block-desc {
+  margin: 0;
+  max-width: 592.1px;
+  color: #FFFFFF;
+  font: 300 18px/1.3 "Archivo", sans-serif;
+  letter-spacing: 0;
+  text-align: left;
+}
+
+.services-block-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(24px, 3vw, 44px);
+  align-items: stretch;
+}
+
+.services-block-visual {
+  position: relative;
+  width: 100%;
+  border-radius: clamp(16px, 2vw, 22px);
+  overflow: hidden;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.22);
+}
+
+.services-block-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.services-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.services-accordion-item {
+  --acc-item-radius: var(--radius, 20px);
+  --acc-item-pad-y: 14px;
+  --acc-item-pad-x: 20px;
+  background: rgba(255, 255, 255, 0.72);
+  opacity: 0.72;
+  border-radius: var(--acc-item-radius);
+  overflow: hidden;
+  border-left: 6px solid var(--mid, #ADADAD);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition:
+    background-color 0.6s ease,
+    opacity 0.6s ease,
+    border-color 0.6s ease,
+    box-shadow 0.6s ease;
+}
+
+.services-accordion-item.is-open {
+  background: var(--active, #FFF4F4);
+  opacity: 1;
+  border-left: 6px solid var(--brand, #8B182F);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+}
+
+.services-accordion-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: var(--acc-item-pad-y) var(--acc-item-pad-x);
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+}
+
+.services-accordion-title {
+  color: #777576;
+  font: 500 21px/1.4 "Space Grotesk", sans-serif;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  transition: color 0.6s ease;
+}
+
+.services-accordion-item.is-open .services-accordion-title {
+  color: var(--brand, #8B182F);
+}
+
+.services-accordion-arrow {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: max(0px, calc(var(--acc-item-radius) - var(--acc-item-pad-y)));
+  background: var(--mid, #ADADAD);
+  color: #FFFFFF;
+  transition:
+    background-color 0.6s ease,
+    color 0.6s ease,
+    transform 0.6s ease;
+}
+
+.services-accordion-item.is-open .services-accordion-arrow {
+  background: var(--brand, #8B182F);
+}
+
+.services-accordion-arrow svg {
+  transition: transform 0.6s ease;
+}
+
+.services-accordion-item.is-open .services-accordion-arrow svg {
+  transform: rotate(180deg);
+}
+
+.services-accordion-body {
+  height: 0;
+  overflow: hidden;
+  transition: height 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.services-accordion-item.is-open .services-accordion-body {
+  height: auto;
+}
+
+.services-accordion-inner {
+  overflow: hidden;
+  padding: 4px 20px 22px;
+}
+
+.services-accordion-inner p {
+  margin: 0 0 10px 0;
+  color: #000000;
+  font: 300 20px/1.2 "Archivo", sans-serif;
+  letter-spacing: 0;
+}
+
+.services-accordion-inner p:last-child {
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   Sezione Metodo: Carosello Interattivo & Orbita Planetaria
+   ========================================================================== */
+.method-planetary-section {
+  --services-section-space: clamp(130px, 15vw, 240px);
+  position: relative;
+  width: 100%;
+  background-color: var(--bg-soft, #F3F0F1);
+  padding-top: var(--services-section-space);
+  padding-bottom: var(--services-section-space);
+  color: var(--text-dark, #000000);
+}
+
+.method-planetary-header {
+  margin-bottom: clamp(28px, 3.5vw, 48px);
+}
+
+.method-planetary-title {
+  margin: 0;
+  max-width: 1210px;
+  color: var(--brand-dark, #681223);
+  font: 500 50px/1.2 "Space Grotesk", sans-serif;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.method-planetary-stage {
+  display: grid;
+  grid-template-columns: minmax(340px, 0.76fr) minmax(480px, 1.24fr);
+  gap: clamp(28px, 3.8vw, 56px);
+  align-items: center;
+}
+
+/* ── Carosello Fasi Metodo (Affiancato al Planetary Stage) ── */
+.method-carousel-panel {
+  --carousel-panel-radius: 28px;
+  --carousel-panel-pad: 22px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 300px;
+  padding: clamp(26px, 3vw, 34px) var(--carousel-panel-pad);
+  border-radius: var(--carousel-panel-radius);
+  background: #FFFFFF;
+  box-shadow: 0 18px 48px rgba(104, 18, 35, 0.06);
+  border: 1px solid rgba(104, 18, 35, 0.10);
+}
+
+.method-carousel-track {
+  position: relative;
+  min-height: 170px;
+}
+
+.method-slide {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+}
+
+.method-slide.is-active {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  position: relative;
+}
+
+.method-slide-badge {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: var(--brand-dark, #681223);
+  font: 500 30px/1.2 "Space Grotesk", sans-serif;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.method-slide-text {
+  margin: 0;
+  color: #000000;
+  font: 300 20px/1.2 "Archivo", sans-serif;
+  letter-spacing: 0;
+}
+
+/* Controlli del Carosello */
+.method-carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: clamp(24px, 3vw, 36px);
+  padding-top: 20px;
+  border-top: 1px solid rgba(0, 0, 0, 0.07);
+}
+
+.method-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: max(0px, calc(var(--carousel-panel-radius) - var(--carousel-panel-pad)));
+  background: transparent;
+  color: var(--brand-dark, #681223);
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--ease), color var(--ease), transform var(--ease);
+}
+
+.method-nav-btn:hover {
+  background: var(--active, #FFF4F4);
+  color: var(--brand, #8B182F);
+  transform: translateX(2px);
+}
+
+.method-nav-btn--prev:hover {
+  transform: translateX(-2px);
+}
+
+.method-steps-pagination {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.method-step-dot {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(104, 18, 35, 0.2);
+  background: transparent;
+  color: #797979;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all var(--ease);
+}
+
+.method-step-dot:hover {
+  border-color: var(--brand-dark, #681223);
+  color: var(--brand-dark, #681223);
+}
+
+.method-step-dot.is-active {
+  border-color: var(--brand-dark, #681223);
+  background: var(--brand-dark, #681223);
+  color: #FFFFFF;
+  box-shadow: 0 4px 10px rgba(104, 18, 35, 0.25);
+}
+
+/* ── Orbita Planetaria (Hero Centerpiece) ───────────────────────────────── */
+.method-orbit-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  width: 100%;
+  padding-block: clamp(8px, 1.5vw, 20px);
+}
+
+.method-orbit-stage {
+  position: relative;
+  width: 100%;
+  max-width: clamp(500px, 48vw, 640px);
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+}
+
+.method-orbit-stage::before {
+  content: "";
+  position: absolute;
+  inset: -4%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(139, 24, 47, 0.08) 0%,
+    rgba(222, 197, 197, 0.22) 38%,
+    rgba(243, 240, 241, 0) 70%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Cerchio centrale PROGETTO */
+.method-orbit-center {
+  position: absolute;
+  z-index: 5;
+  width: clamp(132px, 13vw, 172px);
+  height: clamp(132px, 13vw, 172px);
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 2px solid var(--brand-dark, #681223);
+  box-shadow:
+    0 12px 34px rgba(104, 18, 35, 0.12),
+    0 0 0 10px rgba(255, 255, 255, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+.method-orbit-center-label {
+  color: var(--brand-dark, #681223);
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: clamp(15px, 1.45vw, 18.5px);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Pista dell'orbita esterna */
+.method-orbit-track {
+  position: absolute;
+  width: calc(100% - 70px);
+  height: calc(100% - 70px);
+  border-radius: 50%;
+  border: 1.5px solid rgba(104, 18, 35, 0.28);
+  pointer-events: none;
+}
+
+/* Cerchio orbitale concentrico tratteggiato con rotazione cosmica lenta */
+.method-orbit-track::before {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+  border: 1px dashed rgba(104, 18, 35, 0.14);
+  pointer-events: none;
+  animation: orbit-cosmic-spin 80s linear infinite;
+}
+
+/* Cerchio interno concentrico sottile */
+.method-orbit-track::after {
+  content: "";
+  position: absolute;
+  inset: 36px;
+  border-radius: 50%;
+  border: 1px dotted rgba(104, 18, 35, 0.10);
+  pointer-events: none;
+  animation: orbit-cosmic-spin 120s linear infinite reverse;
+}
+
+@keyframes orbit-cosmic-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Anello rotante contenitore dei pianeti */
+.method-orbit-ring {
+  position: absolute;
+  width: calc(100% - 70px);
+  height: calc(100% - 70px);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: rotate(var(--orbit-angle, 0deg));
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Singolo Pianeta */
+.method-planet {
+  position: absolute;
+  pointer-events: auto;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+/* Posizionamento a 4 quadranti sull'anello */
+.method-planet--top {
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.method-planet--right {
+  top: 50%;
+  right: 0;
+  transform: translate(50%, -50%);
+}
+
+.method-planet--bottom {
+  bottom: 0;
+  left: 50%;
+  transform: translate(-50%, 50%);
+}
+
+.method-planet--left {
+  top: 50%;
+  left: 0;
+  transform: translate(-50%, -50%);
+}
+
+/* Contenitore interno del pianeta con contro-rotazione per mantenere testo orizzontale */
+.method-planet-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transform: rotate(calc(-1 * var(--orbit-angle, 0deg)));
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Il punto/pallino del pianeta */
+.method-planet-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ADADAD;
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Il titolo/etichetta del pianeta */
+.method-planet-label {
+  position: absolute;
+  white-space: nowrap;
+  font-family: "Inter", sans-serif;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #999999;
+  transition: all 0.4s ease;
+  pointer-events: none;
+}
+
+/* Posizionamento etichette rispetto al pallino */
+.method-planet--top .method-planet-label {
+  bottom: calc(100% + 8px);
+}
+
+.method-planet--right .method-planet-label {
+  left: calc(100% + 10px);
+}
+
+.method-planet--bottom .method-planet-label {
+  top: calc(100% + 8px);
+}
+
+.method-planet--left .method-planet-label {
+  right: calc(100% + 10px);
+}
+
+/* STATO ATTIVO / ILLUMINATO */
+.method-planet.is-active .method-planet-dot {
+  width: 22px;
+  height: 22px;
+  background: var(--brand-dark, #681223);
+  box-shadow: 0 0 0 6px rgba(104, 18, 35, 0.18), 0 0 16px rgba(104, 18, 35, 0.35);
+  animation: planet-pulse 2.2s infinite ease-in-out;
+}
+
+.method-planet.is-active .method-planet-label {
+  color: var(--brand-dark, #681223);
+  font-weight: 700;
+  font-size: 14.5px;
+}
+
+@keyframes planet-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 5px rgba(104, 18, 35, 0.16), 0 0 14px rgba(104, 18, 35, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 0 9px rgba(104, 18, 35, 0.24), 0 0 22px rgba(104, 18, 35, 0.45);
+  }
+}
+
+/* ==========================================================================
+   Three.js 3D WebGL Canvas & Dynamic Overlay Tags
+   ========================================================================== */
+.method-three-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 2;
+  pointer-events: auto;
+  outline: none;
+}
+
+.method-planets-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.method-planet-overlay-tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: auto;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(104, 18, 35, 0.12);
+  padding: 7px 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #5E5B5C;
+  border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+  transition: color 0.3s ease, font-weight 0.3s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  user-select: none;
+}
+
+.method-planet-overlay-tag:hover {
+  color: var(--brand-dark, #681223);
+  background: #FFFFFF;
+  border-color: rgba(104, 18, 35, 0.32);
+  box-shadow: 0 8px 22px rgba(104, 18, 35, 0.12);
+}
+
+.method-planet-overlay-tag.is-active {
+  color: var(--brand-dark, #681223);
+  background: #FFF4F4;
+  border-color: var(--brand, #8B182F);
+  font-weight: 700;
+  font-size: 14.5px;
+  box-shadow: 0 10px 26px rgba(104, 18, 35, 0.18);
+}
+
+.method-tag-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.7;
+  transition: all 0.3s ease;
+}
+
+.method-planet-overlay-tag.is-active .method-tag-dot {
+  width: 9px;
+  height: 9px;
+  background: var(--brand-dark, #681223);
+  box-shadow: 0 0 10px rgba(104, 18, 35, 0.65);
+  opacity: 1;
+}
+
+.method-orbit-hint {
+  position: absolute;
+  bottom: -28px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(104, 18, 35, 0.08);
+  color: #6E5D61;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.method-orbit-hint svg {
+  color: var(--brand-dark, #681223);
+}
+
+
+
+.team-intro-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap, 22px);
+}
+
+.team-intro-grid .body-copy {
+  max-width: 426px;
+  margin: 0;
+  color: #000000;
+  font: 300 20px/1.2 "Archivo", sans-serif;
+  letter-spacing: 0;
+}
+
+
+.page-intro-section-progetti {
+  position: relative;
+  width: 100%;
+  background: var(--page-intro-bg, var(--bg-soft));
+  color: var(--page-intro-text, var(--text-dark));
+  padding-top: var(--space-xl);
+  padding-bottom: var(--space-lg);
+}
+
+/* Sezione Contenuto Principale delle pagine interne (full-bleed) */
+.page-content-section {
+  position: relative;
+  width: 100%;
+  background: var(--page-content-bg, var(--bg-white));
+  color: var(--page-content-text, var(--text-dark));
+  padding-top: var(--space-md);
+  padding-bottom: var(--space-2xl);
+}
+
+.page-intro {
+  padding-bottom: var(--space-lg);
+}
+
+.page-intro h1 {
+  max-width: 1050px;
+  margin-bottom: var(--space-md);
+  color: var(--brand-dark);
+  font: 500 50px/1.2 "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+}
+
+.page-intro .body-copy:last-child {
+  margin-bottom: 0;
+}
+
+.service-page-grid,
+.projects-page-grid {
+  padding-bottom: var(--space-2xl);
+}
+
+.service-page-card {
+  min-height: 250px;
+  padding: 35px;
+  border-left: 13px solid var(--brand);
+  border-radius: var(--radius);
+  background: var(--active);
+}
+
+.service-page-card h3 {
+  margin: 15px 0;
+  color: var(--brand-dark);
+  font: 500 30px/1.2 "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+}
+
+.service-page-card p {
+  font: 300 20px/1.3 "Archivo", sans-serif;
+}
+
+.photo-card {
+  --photo-card-radius: var(--radius, 20px);
+  --photo-card-pad: 0px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 485.8px;
+  padding: var(--photo-card-pad);
+  overflow: hidden;
+  border-radius: var(--photo-card-radius);
+  background: #fff;
+}
+
+.photo-card__image {
+  position: relative;
+  display: block;
+  aspect-ratio: 426 / 229;
+  border-radius: max(0px, calc(var(--photo-card-radius) - var(--photo-card-pad))) max(0px, calc(var(--photo-card-radius) - var(--photo-card-pad))) 0 0;
+  overflow: hidden;
+  background: var(--neutral-dark);
+}
+
+.photo-card__image img {
+  transition: transform 450ms ease-out;
+}
+
+.photo-card__image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(139, 24, 47, 0);
+  transition: background var(--ease);
+}
+
+.photo-card:hover .photo-card__image img {
+  transform: scale(1.05);
+}
+
+.photo-card:hover .photo-card__image::after {
+  background: rgba(139, 24, 47, .25);
+}
+
+.photo-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 38.6px 36px 48px;
+}
+
+.photo-card h3 {
+  margin: 0 0 29px;
+  color: var(--brand-dark);
+  font: 500 30px/1.2 "Space Grotesk", sans-serif;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.photo-card p {
+  min-height: 72px;
+  margin: 0 0 29px;
+  color: #000000;
+  font: 300 20px/1.2 "Archivo", sans-serif;
+  letter-spacing: 0;
+}
+
+.photo-card .arrow-link {
+  margin-top: auto;
+}
+
+/* ==========================================================================
+   Scheda Singolo Progetto — Sezione Panoramica e Specifiche Tecniche
+   ========================================================================== */
+
+.project-overview-section {
+  position: relative;
+  width: 100%;
+  padding-top: clamp(64px, 8vw, 110px);
+  padding-bottom: clamp(70px, 9vw, 120px);
+}
+
+.project-overview-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 4.2fr) minmax(0, 5.8fr);
+  gap: clamp(40px, 6vw, 92px);
+  align-items: start;
+}
+
+.project-overview-left {
+  position: relative;
+}
+
+.project-overview-title {
+  margin: 0 0 clamp(18px, 2vw, 26px);
+  color: var(--brand);
+  font: 500 30px/1.2 "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+
+.project-overview-desc {
+  margin: 0;
+  max-width: 460px;
+  color: #000000;
+  font: 300 20px/1.2 "Archivo", sans-serif;
+  letter-spacing: 0;
+}
+
+/* Tabella Specifiche Tecniche */
+.specs-table {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid #4C1C26;
+}
+
+.specs-row {
+  display: grid;
+  grid-template-columns: clamp(140px, 15vw, 180px) 1fr;
+  align-items: baseline;
+  padding-block: 12px;
+  border-bottom: 1px solid #4C1C26;
+}
+
+.specs-label {
+  color: #4C1C26;
+  font: 500 16px/1.3 "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.specs-value {
+  margin: 0;
+  color: #111;
+  font: 300 16px/1.35 "Archivo", sans-serif;
+}
+
+/* Griglia per Progettisti (Nome + Ruolo/Lorem) */
+.specs-team-grid {
+  display: grid;
+  grid-template-columns: minmax(110px, auto) 1fr;
+  gap: 6px clamp(24px, 3.5vw, 55px);
+  align-items: baseline;
+}
+
+.specs-team-name {
+  font-family: "Archivo", sans-serif;
+  font-weight: 600;
+  color: #111;
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.specs-team-role {
+  font-family: "Archivo", sans-serif;
+  font-weight: 300;
+  color: #777576;
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+/* Navigazione tra progetti */
+.project-nav-section {
+  padding-bottom: var(--space-xl);
+}
+
+.project-nav-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media (max-width: 850px) {
+  .project-overview-section {
+    padding-top: var(--space-lg);
+    padding-bottom: var(--space-xl);
+  }
+
+  .project-overview-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+
+  .project-overview-desc {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .specs-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding-block: 10px;
+  }
+
+  .specs-team-grid {
+    grid-template-columns: 1fr;
+    gap: 2px;
+    margin-top: 4px;
+  }
+}
+
+/* ==========================================================================
+   Scheda Singolo Progetto — Sezione Galleria Progetto
+   ========================================================================== */
+
+.project-gallery-section {
+  position: relative;
+  width: 100%;
+  background-color: #D8D8D8;
+  padding-top: clamp(64px, 7.5vw, 100px);
+  padding-bottom: clamp(40px, 5vw, 68px);
+}
+
+/* ==========================================================================
+   Scheda Singolo Progetto — Sezione Panoramica Aerea del Cantiere
+   ========================================================================== */
+
+.project-panorama-section {
+  position: relative;
+  width: 100%;
+  background-color: #D8D8D8;
+  padding-top: clamp(36px, 4.5vw, 64px);
+  padding-bottom: clamp(40px, 5vw, 68px);
+}
+
+/* ==========================================================================
+   Scheda Singolo Progetto — Sezione Mosaico Fotografico (3 Immagini)
+   ========================================================================== */
+
+.project-mosaic-section {
+  position: relative;
+  width: 100%;
+  background-color: #D8D8D8;
+  padding-top: clamp(36px, 4.5vw, 64px);
+  padding-bottom: clamp(40px, 5vw, 68px);
+}
+
+/* ==========================================================================
+   Scheda Singolo Progetto — Sezione Narrativa Descrittiva (3 Colonne)
+   ========================================================================== */
+
+.project-narrative-section {
+  position: relative;
+  width: 100%;
+  background-color: #D8D8D8;
+  padding-top: clamp(36px, 4.5vw, 64px);
+  padding-bottom: clamp(40px, 5vw, 68px);
+}
+
+.project-narrative-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap, 22px);
+  align-items: start;
+}
+
+.project-narrative-col p {
+  margin: 0;
+  max-width: 426px;
+  color: #000000;
+  font: 300 20px/1.2 "Archivo", sans-serif;
+  letter-spacing: 0;
+}
+
+/* ==========================================================================
+   Scheda Singolo Progetto — Sezione Duo Immagini Asimmetriche
+   ========================================================================== */
+
+.project-duo-section {
+  position: relative;
+  width: 100%;
+  background-color: #D8D8D8;
+  padding-top: clamp(36px, 4.5vw, 64px);
+  padding-bottom: clamp(40px, 5vw, 68px);
+}
+
+.project-duo-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2.9fr) minmax(0, 7.1fr);
+  gap: clamp(16px, 2.4vw, 32px);
+  align-items: center;
+}
+
+.project-duo-item {
+  --media-frame-radius: var(--radius);
+  --media-frame-pad: 0px;
+  position: relative;
+  width: 100%;
+  padding: var(--media-frame-pad);
+  border-radius: var(--media-frame-radius);
+  overflow: hidden;
+  background-color: #bfbfbf;
+}
+
+.project-duo-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: max(0px, calc(var(--media-frame-radius) - var(--media-frame-pad)));
+  transition: transform 350ms ease;
+}
+
+.project-duo-item:hover img {
+  transform: scale(1.02);
+}
+
+.project-duo-item--small {
+  aspect-ratio: 174 / 255;
+  min-height: clamp(240px, 28vw, 420px);
+}
+
+.project-duo-item--large {
+  aspect-ratio: 444 / 431;
+  min-height: clamp(340px, 46vw, 680px);
+}
+
+/* ==========================================================================
+   Scheda Singolo Progetto — Sezione Call to Action e Contatti
+   ========================================================================== */
+
+.project-cta-wrap {
+  position: relative;
+  width: 100%;
+  background-color: #D8D8D8;
+}
+
+.project-cta-section {
+  position: relative;
+  width: 100%;
+  background: linear-gradient(180deg, #3E0B15 0%, #4D0E1C 28%, #5E1424 55%, #76182D 80%, #8A1C32 100%);
+  border-top-left-radius: clamp(24px, 3.5vw, 40px);
+  border-top-right-radius: clamp(24px, 3.5vw, 40px);
+  overflow: hidden;
+  padding-top: clamp(48px, 6vw, 84px);
+  padding-bottom: clamp(40px, 5vw, 68px);
+  color: #ffffff;
+}
+
+.project-cta-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 5fr);
+  gap: clamp(28px, 4.5vw, 64px);
+  align-items: center;
+}
+
+/* Div Sinistra: Immagine con angoli arrotondati */
+.project-cta-media {
+  --media-frame-radius: var(--radius);
+  --media-frame-pad: 0px;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10.5;
+  padding: var(--media-frame-pad);
+  border-radius: var(--media-frame-radius);
+  overflow: hidden;
+  background-color: #2b080f;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
+}
+
+.project-cta-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: max(0px, calc(var(--media-frame-radius) - var(--media-frame-pad)));
+  transition: transform 400ms ease;
+}
+
+.project-cta-media:hover img {
+  transform: scale(1.02);
+}
+
+/* Div Destra: Testi e Form Contattaci */
+.project-cta-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.project-cta-title {
+  margin: 0 0 clamp(14px, 1.8vw, 22px);
+  color: #ffffff;
+  font: 500 30px/1.2 "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+
+.project-cta-desc {
+  margin: 0 0 clamp(22px, 2.8vw, 32px);
+  max-width: 592.1px;
+  color: #ffffff;
+  font: 300 18px/1.3 "Archivo", sans-serif;
+  letter-spacing: 0;
+}
+
+/* Barra input bianca conforme al design system della homepage (Concentric Border Radius) */
+.project-cta-form {
+  --cta-form-radius: var(--radius-nl, 8px);
+  --cta-form-pad: 6px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  max-width: 450px;
+  background-color: #ffffff;
+  border-radius: var(--cta-form-radius);
+  padding: var(--cta-form-pad) var(--cta-form-pad) var(--cta-form-pad) 18px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.project-cta-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #111111;
+  font-family: "Archivo", sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+  padding: 4px 0;
+  border-radius: max(0px, calc(var(--cta-form-radius) - var(--cta-form-pad)));
+}
+
+.project-cta-input::placeholder {
+  color: #8E8E93;
+}
+
+.project-cta-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  background-color: #8A182F;
+  color: #ffffff;
+  border: 0;
+  border-radius: max(0px, calc(var(--cta-form-radius) - var(--cta-form-pad)));
+  font: 700 12px/1 "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color var(--ease), transform var(--ease), box-shadow var(--ease);
+}
+
+.project-cta-btn:hover {
+  background-color: #681223;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(104, 18, 35, 0.4);
+}
+
+.project-cta-btn:active {
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Scheda Singolo Progetto — Navigazione Prossimo Progetto
+   ========================================================================== */
+
+.project-next-block {
+  margin-top: clamp(64px, 7.5vw, 104px);
+  display: flex;
+  flex-direction: column;
+}
+
+.project-next-title {
+  margin: 0 0 clamp(16px, 2vw, 24px);
+  color: #ffffff;
+  font: 500 30px/1.2 "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+
+.project-next-card {
+  --media-frame-radius: var(--radius);
+  --media-frame-pad: 0px;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  padding: var(--media-frame-pad);
+  border-radius: var(--media-frame-radius);
+  overflow: hidden;
+  background-color: #2b080f;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.35);
+}
+
+.project-next-card a {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: max(0px, calc(var(--media-frame-radius) - var(--media-frame-pad)));
+}
+
+.project-next-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: max(0px, calc(var(--media-frame-radius) - var(--media-frame-pad)));
+  transition: transform 450ms ease;
+}
+
+.project-next-card:hover img {
+  transform: scale(1.02);
+}
+
+.project-next-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: clamp(14px, 1.8vw, 22px);
+  padding-inline: 2px;
+}
+
+.project-next-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #ffffff;
+  text-decoration: none;
+  font: 500 clamp(13px, 1.1vw, 15px)/1 "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: opacity var(--ease), transform var(--ease);
+}
+
+.project-next-link:hover {
+  opacity: 0.82;
+}
+
+.project-next-link--prev:hover {
+  transform: translateX(-4px);
+}
+
+.project-next-link--next:hover {
+  transform: translateX(4px);
+}
+
+.project-mosaic-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(16px, 2.2vw, 28px);
+  align-items: start;
+}
+
+.project-mosaic-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.project-mosaic-right {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 2.2vw, 28px);
+}
+
+.project-mosaic-item {
+  --media-frame-radius: var(--radius);
+  --media-frame-pad: 0px;
+  position: relative;
+  width: 100%;
+  padding: var(--media-frame-pad);
+  border-radius: var(--media-frame-radius);
+  overflow: hidden;
+  background-color: #bfbfbf;
+}
+
+.project-mosaic-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: max(0px, calc(var(--media-frame-radius) - var(--media-frame-pad)));
+  transition: transform 350ms ease;
+}
+
+.project-mosaic-item:hover img {
+  transform: scale(1.02);
+}
+
+/* Proporzioni conformi al mockup */
+.project-mosaic-item--tall {
+  margin-top: clamp(20px, 3.2vw, 42px);
+  aspect-ratio: 3 / 4;
+  min-height: clamp(340px, 42vw, 540px);
+}
+
+.project-mosaic-item--top {
+  aspect-ratio: 16 / 11;
+  min-height: clamp(220px, 26vw, 340px);
+}
+
+.project-mosaic-item--bottom {
+  aspect-ratio: 1 / 1;
+  min-height: clamp(260px, 32vw, 420px);
+}
+
+.project-panorama-card {
+  --media-frame-radius: var(--radius);
+  --media-frame-pad: 0px;
+  position: relative;
+  width: 100%;
+  padding: var(--media-frame-pad);
+  border-radius: var(--media-frame-radius);
+  overflow: hidden;
+  background-color: #bfbfbf;
+}
+
+.project-panorama-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: clamp(420px, 55vw, 760px);
+  object-fit: cover;
+  border-radius: max(0px, calc(var(--media-frame-radius) - var(--media-frame-pad)));
+}
+
+.project-gallery-card {
+  display: grid;
+  grid-template-columns: minmax(0, 7.8fr) minmax(0, 2.2fr);
+  gap: clamp(18px, 2.2vw, 32px);
+  padding: 0;
+  background-color: transparent;
+  align-items: stretch;
+}
+
+/* Immagine Grande Principale */
+.gallery-main {
+  --media-frame-radius: var(--radius);
+  --media-frame-pad: 0px;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  min-height: clamp(320px, 42vw, 560px);
+  padding: var(--media-frame-pad);
+  border-radius: var(--media-frame-radius);
+  overflow: hidden;
+  background-color: #bfbfbf;
+}
+
+.gallery-main img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: max(0px, calc(var(--media-frame-radius) - var(--media-frame-pad)));
+  transition: opacity 220ms ease, transform 350ms ease;
+}
+
+/* Colonna Laterale: Miniature + Comandi */
+.gallery-aside {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+/* Contenitore Miniature */
+.gallery-thumbs {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 1.4vw, 18px);
+  max-height: clamp(260px, 28vw, 340px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(104, 18, 35, 0.4) transparent;
+  padding-right: 4px;
+}
+
+.gallery-thumbs::-webkit-scrollbar {
+  width: 4px;
+}
+
+.gallery-thumbs::-webkit-scrollbar-thumb {
+  background-color: rgba(104, 18, 35, 0.4);
+  border-radius: 4px;
+}
+
+.gallery-thumb {
+  --thumb-radius: var(--radius);
+  --thumb-pad: 0px;
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  padding: var(--thumb-pad);
+  border: 0;
+  background-color: #bfbfbf;
+  border-radius: var(--thumb-radius);
+  overflow: hidden;
+  cursor: pointer;
+  opacity: 0.75;
+  transition: opacity var(--ease), transform var(--ease), box-shadow var(--ease);
+  flex-shrink: 0;
+}
+
+.gallery-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: max(0px, calc(var(--thumb-radius) - var(--thumb-pad)));
+  pointer-events: none;
+}
+
+.gallery-thumb:hover {
+  opacity: 0.95;
+  transform: scale(1.02);
+}
+
+.gallery-thumb.is-active {
+  opacity: 1;
+  box-shadow: 0 0 0 3px var(--brand);
+}
+
+/* Pulsanti Avanti / Indietro */
+.gallery-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+.gallery-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  background: transparent;
+  border: 0;
+  color: var(--brand);
+  font: 500 14px/1 "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: color var(--ease), transform var(--ease);
+}
+
+.gallery-nav-btn:hover {
+  color: var(--brand-dark);
+}
+
+.gallery-nav-btn--next:hover {
+  transform: translateX(4px);
+}
+
+.gallery-nav-btn--prev:hover {
+  transform: translateX(-4px);
+}
+
+@media (max-width: 850px) {
+  .project-gallery-section {
+    padding-top: var(--space-2xl);
+    padding-bottom: var(--space-lg);
+  }
+
+  .project-panorama-section {
+    padding-top: var(--space-md);
+    padding-bottom: var(--space-lg);
+  }
+
+  .project-mosaic-section {
+    padding-top: var(--space-md);
+    padding-bottom: var(--space-lg);
+  }
+
+  .project-narrative-section {
+    padding-top: var(--space-md);
+    padding-bottom: var(--space-lg);
+  }
+
+  .project-duo-section {
+    padding-top: var(--space-md);
+    padding-bottom: var(--space-2xl);
+  }
+
+  .project-duo-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .project-duo-item--small,
+  .project-duo-item--large {
+    aspect-ratio: 16 / 11;
+    min-height: 240px;
+  }
+
+  .project-narrative-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+
+  .project-mosaic-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .project-mosaic-item--tall {
+    margin-top: 0;
+    aspect-ratio: 16 / 11;
+    min-height: 260px;
+  }
+
+  .project-mosaic-item--top,
+  .project-mosaic-item--bottom {
+    aspect-ratio: 16 / 11;
+    min-height: 240px;
+  }
+
+  .project-gallery-card {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 0;
+  }
+
+  .gallery-main {
+    aspect-ratio: 16 / 10;
+    min-height: 260px;
+  }
+
+  .gallery-aside {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .gallery-thumbs {
+    flex-direction: row;
+    max-height: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 6px;
+    padding-right: 0;
+  }
+
+  .gallery-thumb {
+    width: 140px;
+    flex-shrink: 0;
+  }
+
+  .gallery-nav {
+    flex-direction: row;
+    justify-content: flex-end;
+    gap: 24px;
+    padding-top: 8px;
+  }
+
+  .project-cta-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .project-cta-media {
+    max-height: 320px;
+  }
+
+  .project-cta-form {
+    max-width: 100%;
+  }
+
+  .project-next-block {
+    margin-top: clamp(44px, 5.5vw, 68px);
+  }
+
+  .project-next-card {
+    aspect-ratio: 16 / 11;
+    min-height: 240px;
+  }
+}
+
+@media (max-width: 480px) {
+  .project-cta-form {
+    --cta-form-pad: 5px;
+    padding: var(--cta-form-pad) var(--cta-form-pad) var(--cta-form-pad) 16px;
+  }
+
+  .project-cta-btn {
+    padding: 9px 16px;
+    font-size: 11px;
+  }
+}
+
+/* ==========================================================================
+   Sezione Cards Soci & Modale Dettaglio — Pagina Team (team.html)
+   ========================================================================== */
+
+.team-cards-wrapper {
+  position: relative;
+  width: 100%;
+  background: #3E0B15;
+}
+
+.team-cards-section {
+  position: relative;
+  width: 100%;
+  background: var(--bg-white, #ffffff);
+  border-bottom-left-radius: clamp(32px, 4.5vw, 54px);
+  border-bottom-right-radius: clamp(32px, 4.5vw, 54px);
+  padding-top: clamp(16px, 2vw, 32px);
+  padding-bottom: clamp(64px, 8vw, 110px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.04);
+}
+
+.team-cards-label {
+  display: block;
+  font: 500 21px/1.4 "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  color: var(--brand);
+  letter-spacing: 0;
+  margin-bottom: clamp(24px, 3vw, 36px);
+}
+
+.team-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 426px);
+  gap: 28px;
+  justify-content: start;
+}
+
+/* Card socio: proporzioni, numeri e coordinate identici al Frame 7 da Figma della homepage */
+.team-cards-grid .person-card {
+  position: relative;
+  width: 426px;
+  height: 525px;
+  background: #F3F0F1;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 9px 6.21px 4.82px rgba(25, 33, 61, 0.08);
+  cursor: pointer;
+  display: block;
+  outline: none;
+  transition:
+    transform 0.35s cubic-bezier(0.25, 1, 0.5, 1),
+    box-shadow 0.35s var(--ease);
+}
+
+.team-cards-grid .person-card:hover,
+.team-cards-grid .person-card:focus-visible {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 36px rgba(25, 33, 61, 0.14);
+}
+
+.team-cards-grid .person-card__image {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Vector 2 da Figma (283.31px x 328.93px a left: 24.98px, top: 109.57px) */
+.team-cards-grid .person-card__image::before {
+  content: "";
+  position: absolute;
+  left: 24.98px;
+  top: 109.57px;
+  width: 283.31px;
+  height: 328.93px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #3E0B15 -3.39%, rgba(164, 29, 56, 0.2) 93.15%);
+  clip-path: polygon(
+    0 18px,
+    3px 8px,
+    8px 3px,
+    18px 0,
+    74% 0,
+    100% 26%,
+    100% calc(100% - 18px),
+    calc(100% - 3px) calc(100% - 8px),
+    calc(100% - 8px) calc(100% - 3px),
+    calc(100% - 18px) 100%,
+    18px 100%,
+    8px calc(100% - 3px),
+    3px calc(100% - 8px),
+    0 calc(100% - 18px)
+  );
+  z-index: 1;
+  opacity: 1;
+  transform: none;
+}
+
+/* Foto della persona da Figma: 626.16px x 834.88px a left: -127.38px, top: -124.94px */
+.team-cards-grid .person-card__image img {
+  position: absolute;
+  left: -127.38px;
+  top: -124.94px;
+  width: 626.16px;
+  height: 834.88px;
+  max-width: none;
+  object-fit: contain;
+  object-position: bottom center;
+  z-index: 2;
+  pointer-events: none;
+  transform: none;
+}
+
+/* Personalizzazione specifica card: Alessandro Ansaldi */
+.team-cards-grid .person-card--alessandro .person-card__image img {
+  top: -48px;
+  left: -125px;
+}
+
+.team-cards-grid .person-card__content {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* Title da Figma: 166.17px x 65.08px a left: 30px, top: 24.88px, font-size 30px */
+.team-cards-grid .person-card h3 {
+  position: absolute;
+  top: 24.88px;
+  left: 30px;
+  margin: 0;
+  width: max-content;
+  max-width: 175px;
+  color: var(--brand-dark, #540c1a);
+  font-family: "Space Grotesk", sans-serif;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 30px;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  opacity: 1;
+  transform: none;
+  z-index: 4;
+  transition: color 0.3s var(--ease);
+}
+
+.team-cards-grid .person-card:hover h3,
+.team-cards-grid .person-card:focus-visible h3 {
+  color: var(--brand, #8B182F);
+}
+
+/* Scritta verticale ADFT da Figma: 64.58px x 278.99px a left: 331.84px, top: 24.88px */
+.team-cards-grid .person-card__adft {
+  position: absolute;
+  top: 24.88px;
+  left: 331.84px;
+  width: 64.58px;
+  height: 278.99px;
+  z-index: 4;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font: 700 52px/1.12 "Space Grotesk", sans-serif;
+  letter-spacing: 0.04em;
+  color: #b0a0a4;
+  text-transform: uppercase;
+  user-select: none;
+  pointer-events: none;
+  transition: color 0.35s var(--ease);
+}
+
+.team-cards-grid .person-card:hover .person-card__adft,
+.team-cards-grid .person-card:focus-visible .person-card__adft {
+  color: #8c7d81;
+}
+
+
+/* Modale Socio */
+.team-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 20px;
+  background: rgba(18, 6, 9, 0.58);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.32s cubic-bezier(0.25, 1, 0.5, 1),
+    visibility 0.32s ease;
+}
+
+.team-modal-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.team-modal-card {
+  --modal-radius: 32px;
+  --modal-pad: 24px;
+  position: relative;
+  width: 100%;
+  max-width: 1120px;
+  max-height: 96vh;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  background: #ECEAEB;
+  border-radius: var(--modal-radius);
+  padding: var(--modal-pad);
+  box-shadow: 0 35px 80px rgba(0, 0, 0, 0.35);
+  transform: scale(0.92) translateY(24px);
+  opacity: 0;
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.3s ease;
+}
+
+.team-modal-card::-webkit-scrollbar {
+  display: none;
+}
+
+.team-modal-backdrop.is-open .team-modal-card {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+}
+
+.team-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: clamp(16px, 2vw, 24px);
+}
+
+.team-modal-header .modal-brand {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+}
+
+.team-modal-header .modal-brand .logo__img {
+  display: block;
+  width: clamp(132px, 14vw, 158px);
+  height: auto;
+  object-fit: contain;
+}
+
+.modal-close-btn {
+  background: transparent;
+  border: none;
+  color: var(--brand, #8B182F);
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 8px 14px;
+  border-radius: max(0px, calc(var(--modal-radius) - var(--modal-pad)));
+  transition: opacity 0.2s, background-color 0.2s;
+}
+
+.modal-close-btn:hover {
+  opacity: 0.8;
+  background: rgba(139, 24, 47, 0.08);
+}
+
+.team-modal-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) 426px;
+  gap: clamp(32px, 4.5vw, 64px);
+  align-items: start;
+}
+
+.team-modal-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-partner-name {
+  margin: 0 0 10px 0;
+  color: var(--brand-dark, #681223);
+  font: 500 30px/1.2 "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+
+.modal-partner-role {
+  margin: 0 0 24px 0;
+  color: var(--brand, #8B182F);
+  font: 500 21px/1.4 "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+
+.modal-partner-bio {
+  color: #000000;
+  font: 300 20px/1.2 "Archivo", sans-serif;
+  letter-spacing: 0;
+}
+
+.modal-partner-bio p {
+  margin: 0 0 16px 0;
+}
+
+.modal-partner-bio p:last-child {
+  margin-bottom: 0;
+  color: #000000;
+  font: 300 18px/1.3 "Archivo", sans-serif;
+}
+
+.team-modal-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  width: 426px;
+  flex-shrink: 0;
+}
+
+/* Card riprodotta nel modale: identica a quella fuori dal modale (Figma Frame 7: 426px x 525px) senza scritte */
+.modal-card-visual {
+  position: relative;
+  width: 426px;
+  height: 525px;
+  background: #F3F0F1;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 9px 6.21px 4.82px rgba(25, 33, 61, 0.08);
+  flex-shrink: 0;
+}
+
+/* Poligono Vector 2 Figma (283.31px x 328.93px a left: 24.98px, top: 109.57px) */
+.modal-card-visual::before {
+  content: "";
+  position: absolute;
+  left: 24.98px;
+  top: 109.57px;
+  width: 283.31px;
+  height: 328.93px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #3E0B15 -3.39%, rgba(164, 29, 56, 0.2) 93.15%);
+  clip-path: polygon(
+    0 18px,
+    3px 8px,
+    8px 3px,
+    18px 0,
+    74% 0,
+    100% 26%,
+    100% calc(100% - 18px),
+    calc(100% - 3px) calc(100% - 8px),
+    calc(100% - 8px) calc(100% - 3px),
+    calc(100% - 18px) 100%,
+    18px 100%,
+    8px calc(100% - 3px),
+    3px calc(100% - 8px),
+    0 calc(100% - 18px)
+  );
+  z-index: 1;
+}
+
+/* Foto della persona nel modale: 626.16px x 834.88px a left: -127.38px, top: -124.94px */
+.modal-partner-img {
+  position: absolute;
+  left: -127.38px;
+  top: -124.94px;
+  width: 626.16px;
+  height: 834.88px;
+  max-width: none;
+  object-fit: contain;
+  object-position: bottom center;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Personalizzazione specifica card: Alessandro Ansaldi */
+.modal-card-visual--alessandro .modal-partner-img {
+  top: -48px;
+  left: -125px;
+}
+
+/* Loghi certificazioni sotto la card a destra */
+.modal-partner-certs {
+  margin-top: 18px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.cert-badge-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  cursor: pointer;
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  outline: none;
+  transition:
+    transform 0.25s cubic-bezier(0.25, 1, 0.5, 1),
+    box-shadow 0.25s var(--ease);
+}
+
+.cert-badge-item:hover,
+.cert-badge-item:focus-visible {
+  transform: translateY(-3px) scale(1.06);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+.cert-badge-item img {
+  width: 58px;
+  height: 58px;
+  display: block;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Sezione Lavora con noi — Pagina Team (team.html)
+   ========================================================================== */
+
+.team-careers-section {
+  position: relative;
+  width: 100%;
+  background: linear-gradient(180deg, #3E0B15 0%, #46121E 20%, #682635 60%, #874553 100%);
+  padding-top: clamp(40px, 5.5vw, 76px);
+  padding-bottom: clamp(70px, 9vw, 130px);
+}
+
+.team-careers-container {
+  width: 100%;
+  max-width: 1080px;
+  margin-inline: auto;
+}
+
+.team-careers-title {
+  margin: 0 0 clamp(24px, 3vw, 36px) 0;
+  color: #FFFFFF;
+  font: 500 50px/1.2 "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+
+.careers-banner-card {
+  --careers-card-radius: 28px;
+  --careers-card-pad: 22px;
+  position: relative;
+  width: 100%;
+  background: #FFFFFF;
+  border-radius: var(--careers-card-radius);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 50% 50%;
+  min-height: 410px;
+  box-shadow: 0 24px 60px rgba(18, 4, 8, 0.35);
+}
+
+.careers-card-media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  overflow: hidden;
+  background: #202020;
+}
+
+.careers-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.careers-banner-card:hover .careers-card-media img {
+  transform: scale(1.03);
+}
+
+.careers-card-body {
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: var(--careers-card-pad);
+}
+
+.careers-card-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 360px;
+  width: 100%;
+}
+
+.careers-card-title {
+  margin: 0 0 14px 0;
+  color: var(--brand-dark, #681223);
+  font: 500 30px/1.2 "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+
+.careers-card-desc {
+  margin: 0 0 26px 0;
+  color: #000000;
+  font: 300 20px/1.2 "Archivo", sans-serif;
+  letter-spacing: 0;
+  max-width: 360px;
+}
+
+.careers-card-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 134px;
+  min-height: 48px;
+  background: var(--brand, #8B182F);
+  color: #FFFFFF;
+  font: 700 14px/1.4 "Plus Jakarta Sans", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  text-decoration: none;
+  padding: 12px 17px;
+  border-radius: max(0px, calc(var(--careers-card-radius) - var(--careers-card-pad)));
+  border: none;
+  cursor: pointer;
+  transition:
+    background-color 0.25s var(--ease),
+    transform 0.2s var(--ease),
+    box-shadow 0.25s var(--ease);
+}
+
+.careers-card-btn:hover,
+.careers-card-btn:focus-visible {
+  background: #90162B;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(122, 18, 36, 0.35);
+}
+
+@media (max-width: 860px) {
+  .careers-banner-card {
+    --careers-card-pad: 22px;
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .careers-card-media {
+    height: 280px;
+    min-height: 240px;
+  }
+
+  .careers-card-body {
+    padding: 36px var(--careers-card-pad);
+    align-items: flex-start;
+  }
+
+  .careers-card-inner {
+    max-width: 100%;
+  }
+
+  .careers-card-desc {
+    max-width: 100%;
+  }
+}

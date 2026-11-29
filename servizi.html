@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#8B182F">
+  <title>Servizi — ADFT Ingegneria</title>
+  <meta name="description" content="Ingegneria strutturale, impianti, direzione lavori, sicurezza, BIM e coordinamento interdisciplinare. I servizi di ADFT Ingegneria.">
+  
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ADFT Ingegneria">
+  <meta property="og:title" content="Servizi — ADFT Ingegneria">
+  <meta property="og:description" content="Ingegneria strutturale, impianti, direzione lavori, sicurezza, BIM e coordinamento interdisciplinare. I servizi di ADFT Ingegneria.">
+  <meta property="og:locale" content="it_IT">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400&family=Inter:wght@400;600&family=Plus+Jakarta+Sans:wght@700&family=Space+Grotesk:wght@500&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/typography.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <header class="header header--home">
+    <div class="header-inner">
+      <button class="menu-trigger" id="menu-trigger"
+              type="button" aria-label="Apri navigazione"
+              aria-expanded="false" aria-controls="header-nav">☰</button>
+
+      <nav class="header-nav" id="header-nav"
+           aria-label="Navigazione principale">
+        <a href="index.html">Home</a>
+        <a href="servizi.html">Servizi</a>
+        <a href="team.html">Team</a>
+        <a href="progetti.html">Progetti</a>
+        <a href="contatti.html">Contattaci</a>
+      </nav>
+
+      <a class="logo" href="index.html" aria-label="ADFT Ingegneria, homepage">
+        <img class="logo__img" src="assets/images/logo_main.png" alt="ADFT Ingegneria" width="1892" height="437" fetchpriority="high">
+      </a>
+
+      <div class="header-actions">
+        <span class="social-pending"
+              title="Link LinkedIn ufficiale da inserire">in</span>
+        <a class="button button--small" href="contatti.html">
+          Contattaci
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="home-hero" aria-labelledby="home-title">
+      <div class="hero-visual">
+        <div class="container hero-panels">
+          <div class="hero-panel-main hero-panel-main--services">
+            <svg class="hero-panel-shape" viewBox="0 0 800 260" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false">
+              <path d="M20 0H628Q634 0 640 4L790 96Q800 102 800 114V240Q800 260 780 260H20Q0 260 0 240V20Q0 0 20 0Z" fill="#FFFFFF"/>
+            </svg>
+            <h1 id="home-title">
+              <span class="hero-title-line">GOVERNARE LA COMPLESSITÀ,</span>
+              <span class="hero-title-line">DARE COERENZA AL PROGETTO.</span>
+            </h1>
+          </div>
+
+          <div class="hero-panel-side" aria-hidden="true">
+            <svg class="hero-panel-shape" viewBox="0 0 300 260" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false">
+              <path d="M20 0H280Q300 0 300 20V240Q300 260 280 260H245Q240 260 234 256L10 117Q0 111 0 99V20Q0 0 20 0Z" fill="#FFFFFF"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="services-intro-section" aria-label="Manifesto dei servizi ADFT">
+      <div class="container">
+        <p class="services-intro-statement">
+          OGNI INTERVENTO NASCE DALL’INCONTRO TRA<br class="desktop-break">
+          ESIGENZE, VINCOLI, COMPETENZE E<br class="desktop-break">
+          RESPONSABILITÀ DIFFERENTI.<br class="desktop-break">
+          ADFT METTE QUESTI ELEMENTI IN RELAZIONE<br class="desktop-break">
+          PER SVILUPPARE SOLUZIONI TECNICHE<br class="desktop-break">
+          COORDINATE, VERIFICABILI E REALIZZABILI.
+        </p>
+      </div>
+    </section>
+
+    <section class="services-competencies-section" aria-labelledby="services-list-title">
+      <div class="container">
+        <div class="services-block-header">
+          <div class="services-block-title-col">
+            <h2 class="services-block-title" id="services-list-title">
+              COMPETENZE DIVERSE,<br>
+              UNA VISIONE COORDINATA.
+            </h2>
+          </div>
+          <div class="services-block-desc-col">
+            <p class="services-block-desc">
+              ADFT riunisce progettazione, coordinamento e<br class="desktop-break">
+              controllo all'interno di un'unica struttura tecnica.
+            </p>
+          </div>
+        </div>
+
+        <div class="services-block-body">
+          <div class="services-block-visual">
+            <img src="assets/images/servizi-competenze.jpg" alt="Ingegneri ADFT al lavoro su planimetrie e tavole strutturali" loading="lazy">
+          </div>
+
+          <div class="services-accordion" role="region" aria-label="Elenco competenze specialistiche">
+            <!-- 01 Ingegneria Strutturale -->
+            <div class="services-accordion-item" data-service-item>
+              <button class="services-accordion-trigger" type="button" aria-expanded="false" aria-controls="service-desc-1">
+                <span class="services-accordion-title">INGEGNERIA STRUTTURALE</span>
+                <span class="services-accordion-arrow" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 5v14M19 12l-7 7-7-7"/>
+                  </svg>
+                </span>
+              </button>
+              <div class="services-accordion-body" id="service-desc-1">
+                <div class="services-accordion-inner">
+                  <p>Progettazione e verifica di strutture civili, edilizie e infrastrutturali, per nuove costruzioni e interventi sul patrimonio esistente.</p>
+                  <p>L'attività comprende l'analisi del comportamento strutturale, lo sviluppo delle soluzioni tecniche e il coordinamento con le altre discipline coinvolte.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 02 Impianti Meccanici e Tecnologici -->
+            <div class="services-accordion-item" data-service-item>
+              <button class="services-accordion-trigger" type="button" aria-expanded="false" aria-controls="service-desc-2">
+                <span class="services-accordion-title">IMPIANTI MECCANICI E TECNOLOGICI</span>
+                <span class="services-accordion-arrow" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 5v14M19 12l-7 7-7-7"/>
+                  </svg>
+                </span>
+              </button>
+              <div class="services-accordion-body" id="service-desc-2">
+                <div class="services-accordion-inner">
+                  <p>Progettazione di sistemi impiantistici efficienti, sostenibili e integrati con l'organismo architettonico dell'opera.</p>
+                  <p>L'attività comprende l'analisi dei fabbisogni energetici, la modellazione termo-fluidodinamica e lo sviluppo di impianti meccanici, idraulici e di climatizzazione orientati alla massima efficienza.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 03 Direzione Lavori -->
+            <div class="services-accordion-item" data-service-item>
+              <button class="services-accordion-trigger" type="button" aria-expanded="false" aria-controls="service-desc-3">
+                <span class="services-accordion-title">DIREZIONE LAVORI</span>
+                <span class="services-accordion-arrow" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 5v14M19 12l-7 7-7-7"/>
+                  </svg>
+                </span>
+              </button>
+              <div class="services-accordion-body" id="service-desc-3">
+                <div class="services-accordion-inner">
+                  <p>Controllo tecnico, operativo e contabile durante tutte le fasi di realizzazione dell'opera.</p>
+                  <p>L'attività garantisce la piena corrispondenza tra progetto esecutivo e cantiere, il rispetto dei tempi contrattuali, il controllo qualitativo delle forniture e il coordinamento di imprese e fornitori.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 04 Sicurezza nei Cantieri -->
+            <div class="services-accordion-item" data-service-item>
+              <button class="services-accordion-trigger" type="button" aria-expanded="false" aria-controls="service-desc-4">
+                <span class="services-accordion-title">SICUREZZA NEI CANTIERI</span>
+                <span class="services-accordion-arrow" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 5v14M19 12l-7 7-7-7"/>
+                  </svg>
+                </span>
+              </button>
+              <div class="services-accordion-body" id="service-desc-4">
+                <div class="services-accordion-inner">
+                  <p>Coordinamento della sicurezza sia in fase di progettazione (CSP) che in fase di esecuzione (CSE).</p>
+                  <p>L'attività assicura la valutazione preventiva dei rischi, la redazione dei piani di sicurezza (PSC) e la vigilanza continua sull'applicazione rigorosa delle normative nei luoghi di lavoro.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 05 Coordinamento Interdisciplinare -->
+            <div class="services-accordion-item" data-service-item>
+              <button class="services-accordion-trigger" type="button" aria-expanded="false" aria-controls="service-desc-5">
+                <span class="services-accordion-title">COORDINAMENTO INTERDISCIPLINARE</span>
+                <span class="services-accordion-arrow" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 5v14M19 12l-7 7-7-7"/>
+                  </svg>
+                </span>
+              </button>
+              <div class="services-accordion-body" id="service-desc-5">
+                <div class="services-accordion-inner">
+                  <p>Gestione organica delle relazioni tra competenze specialistiche, flussi informativi e soggetti coinvolti nel processo edilizio.</p>
+                  <p>Attraverso l'adozione di metodologie BIM e protocolli condivisi, ADFT assicura l'interoperabilità tra discipline strutturali, impiantistiche e architettoniche, azzerando le interferenze progettuali.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="method-planetary-section" aria-labelledby="method-title">
+      <div class="container">
+        <div class="method-planetary-header">
+          <h2 class="method-planetary-title" id="method-title">
+            COMPRENDERE, INTEGRARE, COORDINARE E VERIFICARE<br class="desktop-break">
+            SONO AZIONI CHE ACCOMPAGNANO L’INTERO SVILUPPO<br class="desktop-break">
+            DEL PROGETTO. NON RAPPRESENTANO FASI ISOLATE, MA<br class="desktop-break">
+            PARTI DI UN SISTEMA CHE SI AGGIORNA CON<br class="desktop-break">
+            L’EVOLUZIONE DELL’INCARICO.
+          </h2>
+        </div>
+
+        <div class="method-planetary-stage">
+          <!-- Carosello Fasi Metodo -->
+          <div class="method-carousel-panel" role="region" aria-label="Fasi del metodo ADFT">
+            <div class="method-carousel-track">
+              <!-- Slide 01 -->
+              <div class="method-slide is-active" data-step="0">
+                <div class="method-slide-badge">01 — COMPRENDERE</div>
+                <p class="method-slide-text">
+                  Comprendere, integrare, coordinare e verificare sono azioni che accompagnano l'intero sviluppo del progetto. Non rappresentano fasi isolate, ma parti di un processo che si aggiorna con l'evoluzione dell'incarico.
+                </p>
+              </div>
+
+              <!-- Slide 02 -->
+              <div class="method-slide" data-step="1">
+                <div class="method-slide-badge">02 — INTEGRARE</div>
+                <p class="method-slide-text">
+                  Le diverse competenze vengono coinvolte fin dalle prime fasi. Strutture, impianti, sicurezza e gestione dell'intervento procedono in relazione tra loro, contribuendo allo sviluppo di una risposta tecnica unitaria.
+                </p>
+              </div>
+
+              <!-- Slide 03 -->
+              <div class="method-slide" data-step="2">
+                <div class="method-slide-badge">03 — COORDINARE</div>
+                <p class="method-slide-text">
+                  Discipline, informazioni e responsabilità vengono allineate lungo l'intero incarico. Il confronto tra professionisti, committenti e altri soggetti coinvolti consente di individuare le interferenze e coordinare le decisioni progettuali.
+                </p>
+              </div>
+
+              <!-- Slide 04 -->
+              <div class="method-slide" data-step="3">
+                <div class="method-slide-badge">04 — VERIFICARE</div>
+                <p class="method-slide-text">
+                  Ogni soluzione viene sottoposta a controlli progressivi di coerenza, conformità e realizzabilità. La verifica accompagna la progettazione e prosegue durante l'esecuzione, mantenendo allineati progetto e opera.
+                </p>
+              </div>
+            </div>
+
+            <!-- Controlli Navigazione Carosello -->
+            <div class="method-carousel-controls">
+              <button class="method-nav-btn method-nav-btn--prev" type="button" aria-label="Step precedente" id="method-prev-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                <span>Precedente</span>
+              </button>
+
+              <div class="method-steps-pagination" role="tablist" aria-label="Paginazione step">
+                <button class="method-step-dot is-active" type="button" data-index="0" aria-label="Passa a 01 Comprendere">01</button>
+                <button class="method-step-dot" type="button" data-index="1" aria-label="Passa a 02 Integrare">02</button>
+                <button class="method-step-dot" type="button" data-index="2" aria-label="Passa a 03 Coordinare">03</button>
+                <button class="method-step-dot" type="button" data-index="3" aria-label="Passa a 04 Verificare">04</button>
+              </div>
+
+              <button class="method-nav-btn method-nav-btn--next" type="button" aria-label="Prossimo step" id="method-next-btn">
+                <span>Prossimo step</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Orbita Planetaria 3D Interattiva (Three.js WebGL) -->
+          <div class="method-orbit-container" id="method-orbit-container">
+            <div class="method-orbit-stage" id="method-orbit-stage">
+              <!-- Canvas Three.js WebGL -->
+              <canvas id="method-three-canvas" class="method-three-canvas" aria-label="Simulazione planetaria 3D interattiva delle fasi metodologiche"></canvas>
+
+              <!-- Nucleo Centrale PROGETTO -->
+              <div class="method-orbit-center" id="method-orbit-center">
+                <span class="method-orbit-center-label">PROGETTO</span>
+              </div>
+
+              <!-- Overlay Etichette Pianeti (Sincronizzate in tempo reale con le coordinate 3D) -->
+              <div class="method-planets-overlay" id="method-planets-overlay">
+                <!-- 01 Comprendere -->
+                <button class="method-planet-overlay-tag is-active" type="button" data-step="0" aria-label="Step 1: Comprendere">
+                  <span class="method-tag-dot"></span>
+                  <span class="method-tag-title">Comprendere</span>
+                </button>
+
+                <!-- 02 Integrare -->
+                <button class="method-planet-overlay-tag" type="button" data-step="1" aria-label="Step 2: Integrare">
+                  <span class="method-tag-dot"></span>
+                  <span class="method-tag-title">Integrare</span>
+                </button>
+
+                <!-- 03 Coordinare -->
+                <button class="method-planet-overlay-tag" type="button" data-step="2" aria-label="Step 3: Coordinare">
+                  <span class="method-tag-dot"></span>
+                  <span class="method-tag-title">Coordinare</span>
+                </button>
+
+                <!-- 04 Verificare -->
+                <button class="method-planet-overlay-tag" type="button" data-step="3" aria-label="Step 4: Verificare">
+                  <span class="method-tag-dot"></span>
+                  <span class="method-tag-title">Verificare</span>
+                </button>
+              </div>
+
+              <!-- Suggerimento interattivo discreto -->
+              <div class="method-orbit-hint" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
+                <span>Orbita 3D interattiva • Muovi il mouse o clicca un pianeta</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <!-- Riga 1: Brand e Newsletter -->
+      <div class="footer-row footer-row--top">
+        <div class="footer-col">
+          <a class="footer-logo" href="index.html" aria-label="ADFT homepage">
+            <img src="assets/images/logo_main.png" alt="ADFT Ingegneria" width="95" height="22" loading="lazy">
+          </a>
+          <p class="footer-description">
+            Lorem ipsum dolor sit amet consectetur adipiscing elit aliquam mauris sed ma
+          </p>
+        </div>
+        <div class="footer-col">
+          <div class="footer-newsletter-wrap">
+            <h3 class="footer-heading">Lorem Ipsum</h3>
+            <div class="newsletter" aria-label="Iscrizione newsletter">
+              <input type="email" placeholder="Enter your email address" aria-label="Indirizzo email" disabled>
+              <button class="button" type="button" disabled>Subscribe</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Linea divisoria evidente -->
+      <div class="footer-divider" aria-hidden="true"></div>
+
+      <!-- Riga 2: About us e Contact us -->
+      <div class="footer-row footer-row--bottom">
+        <div class="footer-col">
+          <h3 class="footer-heading">About us</h3>
+          <nav class="footer-links" aria-label="Link secondari">
+            <a href="#">Mission</a>
+            <a href="team.html">Our team</a>
+            <a href="#">Awards</a>
+            <a href="#">Testimonials</a>
+            <a href="#">Privacy policy</a>
+          </nav>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-heading">Contact us</h3>
+          <div class="footer-contact">
+            <div class="contact-item contact-item--email">
+              <span class="contact-icon contact-icon--email">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3" fill="#681223"/><path d="M4 7l8 5.5L20 7" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <div class="contact-details">
+                <span class="contact-label">Email:</span>
+                <a href="mailto:contact@brix.com">contact@brix.com</a>
+              </div>
+            </div>
+            <div class="contact-item contact-item--phone">
+              <span class="contact-icon contact-icon--phone">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="#000000" aria-hidden="true"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-2.2 2.2a15.053 15.053 0 0 1-6.59-6.59l2.2-2.21a.96.96 0 0 0 .25-1A11.36 11.36 0 0 1 8.57 3.93C8.57 3.42 8.14 3 7.63 3H4.06C3.55 3 3 3.39 3 3.93 3 13.34 10.66 21 20.07 21c.54 0 .94-.54.94-1.05v-3.57c0-.5-.42-.93-.93-.93z"/></svg>
+              </span>
+              <div class="contact-details">
+                <span class="contact-label">Phone:</span>
+                <a href="tel:4146875892">(414) 687 - 5892</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/three.min.js"></script>
+  <script src="js/method-planetary-3d.js"></script>
+  <script src="js/navigation.js" defer></script>
+  <script src="js/interactions.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
+

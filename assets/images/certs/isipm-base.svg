@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" aria-label="Certificazione ISIPM-Base Istituto Italiano di Project Management">
+  <defs>
+    <path id="isipm-arc-top" d="M 22 60 A 38 38 0 0 1 98 60" fill="none"/>
+    <path id="isipm-arc-bot" d="M 98 60 A 38 38 0 0 1 22 60" fill="none"/>
+  </defs>
+  
+  <!-- Sfondo e anello esterno verde ISIPM -->
+  <circle cx="60" cy="60" r="58" fill="#FFFFFF" stroke="#008744" stroke-width="3"/>
+  <circle cx="60" cy="60" r="52" fill="none" stroke="#D32F2F" stroke-width="1.2" stroke-dasharray="3 2"/>
+  
+  <!-- Cerchio interno bianco/grigio chiaro -->
+  <circle cx="60" cy="60" r="44" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  
+  <!-- Testo ad arco -->
+  <text font-family="'Space Grotesk', 'Inter', sans-serif" font-size="6.8" font-weight="700" fill="#008744" letter-spacing="0.7">
+    <textPath href="#isipm-arc-top" startOffset="50%" text-anchor="middle">PROJECT MANAGEMENT</textPath>
+  </text>
+  <text font-family="'Space Grotesk', 'Inter', sans-serif" font-size="6.2" font-weight="700" fill="#64748B" letter-spacing="0.6">
+    <textPath href="#isipm-arc-bot" startOffset="50%" text-anchor="middle">QUALIFICAZIONE ISIPM</textPath>
+  </text>
+  
+  <!-- Bandiera Italiana a nastro -->
+  <g transform="translate(48, 42)">
+    <rect x="0" y="0" width="8" height="4" fill="#009246" rx="1"/>
+    <rect x="8" y="0" width="8" height="4" fill="#FFFFFF"/>
+    <rect x="16" y="0" width="8" height="4" fill="#CE2B37" rx="1"/>
+  </g>
+  
+  <!-- Testo Centrale -->
+  <text x="60" y="65" font-family="'Space Grotesk', 'Arial', sans-serif" font-size="14" font-weight="800" fill="#111111" text-anchor="middle" letter-spacing="0.5">ISIPM</text>
+  <rect x="42" y="70" width="36" height="13" rx="3" fill="#008744"/>
+  <text x="60" y="80" font-family="'Space Grotesk', 'Arial', sans-serif" font-size="8.5" font-weight="800" fill="#FFFFFF" text-anchor="middle" letter-spacing="1">BASE®</text>
+</svg>

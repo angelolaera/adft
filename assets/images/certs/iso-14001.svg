@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" aria-label="Certificazione ISO 14001:2015 Gestione Ambientale">
+  <defs>
+    <linearGradient id="iso14001-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1B6F45"/>
+      <stop offset="100%" stop-color="#0E4227"/>
+    </linearGradient>
+    <path id="iso14001-arc-top" d="M 22 60 A 38 38 0 0 1 98 60" fill="none"/>
+    <path id="iso14001-arc-bot" d="M 98 60 A 38 38 0 0 1 22 60" fill="none"/>
+  </defs>
+  
+  <!-- Sfondo e anello esterno -->
+  <circle cx="60" cy="60" r="58" fill="#FFFFFF" stroke="#1B6F45" stroke-width="3"/>
+  <circle cx="60" cy="60" r="52" fill="none" stroke="#81E6D9" stroke-width="1.5" stroke-dasharray="3 2"/>
+  
+  <!-- Cerchio interno scuro -->
+  <circle cx="60" cy="60" r="44" fill="url(#iso14001-grad)"/>
+  
+  <!-- Testo ad arco -->
+  <text font-family="'Space Grotesk', 'Inter', sans-serif" font-size="7" font-weight="700" fill="#81E6D9" letter-spacing="0.8">
+    <textPath href="#iso14001-arc-top" startOffset="50%" text-anchor="middle">GESTIONE AMBIENTALE</textPath>
+  </text>
+  <text font-family="'Space Grotesk', 'Inter', sans-serif" font-size="6.5" font-weight="700" fill="#FFFFFF" letter-spacing="0.8">
+    <textPath href="#iso14001-arc-bot" startOffset="50%" text-anchor="middle">SOSTENIBILITÀ IMPIANTI</textPath>
+  </text>
+  
+  <!-- Foglia / Ambiente -->
+  <path d="M 54 53 C 54 44 64 42 66 42 C 66 52 61 58 54 58 C 54 56 55 54 57 52" fill="none" stroke="#81E6D9" stroke-width="2" stroke-linecap="round"/>
+  
+  <!-- Testo Centrale -->
+  <text x="60" y="70" font-family="'Space Grotesk', 'Arial', sans-serif" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle" letter-spacing="1">ISO</text>
+  <text x="60" y="81" font-family="'Space Grotesk', 'Arial', sans-serif" font-size="9.5" font-weight="700" fill="#81E6D9" text-anchor="middle">14001:2015</text>
+</svg>
