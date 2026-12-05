@@ -53,14 +53,21 @@
   opacity: 0.85;
 }
 
-/* Descrizione testuale sotto il logo (303.45 x 60 px, Inter 16/24) */
+/* Descrizione testuale sotto il logo (Inter 16/24) */
 .footer-description {
-  max-width: 303.45px;
+  max-width: 440px;
   min-height: 60px;
   font: 400 16px/24px "Inter", sans-serif;
   letter-spacing: 0;
   color: #000000;
   margin: 0;
+}
+
+.footer-legal {
+  margin: 14px 0 0;
+  font: 400 13.5px/20px "Inter", sans-serif;
+  letter-spacing: 0;
+  color: #636772;
 }
 
 /* Intestazioni di colonna:
@@ -217,7 +224,8 @@
   margin-bottom: 2px;
 }
 
-.contact-details a {
+.contact-details a,
+.contact-value {
   font: 600 14px/20px "Inter", sans-serif;
   letter-spacing: 0;
   color: #000000;

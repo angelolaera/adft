@@ -34,4 +34,11 @@ function initNavigation() {
       nav.classList.remove("open");
     }
   });
+
+  // Evita il salto dello scroll in cima quando il link LinkedIn è temporaneamente su href="#"
+  document.querySelectorAll('.social-link[href="#"]').forEach(link => {
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+    });
+  });
 }
