@@ -34,7 +34,7 @@
     const scene = new THREE.Scene();
 
     const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 1000);
-    camera.position.set(0, 0, 9.2);
+    camera.position.set(0, 0, width < 460 ? 10.6 : 9.2);
 
     const canvas = document.getElementById('method-three-canvas');
     const renderer = new THREE.WebGLRenderer({
@@ -335,6 +335,7 @@
       width = stage.clientWidth || 620;
       height = stage.clientHeight || 620;
       camera.aspect = width / height;
+      camera.position.z = width < 460 ? 10.6 : 9.2;
       camera.updateProjectionMatrix();
       renderer.setSize(width, height);
     });
@@ -398,8 +399,14 @@
           tempVec.project(camera);
 
           // Converti da NDC (-1 a 1) a coordinate pixel dello stage
-          const screenX = (tempVec.x * 0.5 + 0.5) * width;
+          let screenX = (tempVec.x * 0.5 + 0.5) * width;
           const screenY = (-tempVec.y * 0.5 + 0.5) * height;
+
+          // Su mobile stretto mantieni i tag sempre dentro lo stage senza tagli laterali
+          if (width < 460) {
+            const safePad = 56;
+            screenX = Math.max(safePad, Math.min(width - safePad, screenX));
+          }
 
           tag.style.transform = `translate3d(${screenX}px, ${screenY}px, 0) translate(-50%, -135%)`;
         });
